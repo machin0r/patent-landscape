@@ -58,7 +58,11 @@ class EPOClient:
         # Build CQL query
         cql_parts = [f'txt="{query}"']
         if cpc_code:
-            cql_parts.append(f'cpc="{cpc_code}"')
+            codes = cpc_code.split("|")
+            if len(codes) > 1:
+                cql_parts.append("(" + " OR ".join(f'cpc="{c.strip()}"' for c in codes) + ")")
+            else:
+                cql_parts.append(f'cpc="{cpc_code}"')
         if date_from:
             date_from_clean = date_from.replace("-", "")
             date_to_clean = (date_to or "20991231").replace("-", "")

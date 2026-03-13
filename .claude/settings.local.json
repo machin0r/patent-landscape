@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv venv:*)",
+      "Read(//c/Users/micha/.cargo/bin/**)",
+      "Read(//c/Users/micha/AppData/Local/uv/bin/**)",
+      "Read(//c/Users/micha/AppData/Roaming/uv/bin/**)",
+      "Bash(pip install:*)",
+      "Bash(python -m uv venv && python -m uv pip install -e \".[dev]\" 2>&1)",
+      "Bash(python -m uv pip install -e \".[dev]\" 2>&1)",
+      "Bash(python -m uv pip install --python .venv/Scripts/python.exe -e \".[dev]\" 2>&1)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/test_parse.py -v 2>&1)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/test_cache.py -v 2>&1)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/test_epo_client.py -v 2>&1)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/test_fetch.py -v 2>&1)",
+      "Bash(.venv/Scripts/python.exe -m pytest --tb=short -q 2>&1)"
+    ]
+  }
+}

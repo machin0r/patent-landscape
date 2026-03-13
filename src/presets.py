@@ -3,13 +3,13 @@ import json
 from pathlib import Path
 
 PRESETS: dict[str, SearchQuery] = {
-    "Additive Manufacturing": SearchQuery(query="additive manufacturing", cpc_code="B33Y", date_from="2015-01-01", date_to="2024-12-31", max_results=500),
-    "Battery Technology":     SearchQuery(query="battery",               cpc_code="H01M", date_from="2015-01-01", date_to="2024-12-31", max_results=500),
-    "Carbon Capture":         SearchQuery(query="carbon capture",        cpc_code=None,   date_from="2015-01-01", date_to="2024-12-31", max_results=500),
-    "Large Language Models":  SearchQuery(query="large language model",  cpc_code=None,   date_from="2018-01-01", date_to="2024-12-31", max_results=500),
-    "Nuclear Fusion":         SearchQuery(query="nuclear fusion",        cpc_code=None,   date_from="2015-01-01", date_to="2024-12-31", max_results=500),
-    "Electric Vehicles":      SearchQuery(query="electric vehicle",      cpc_code="B60L", date_from="2015-01-01", date_to="2024-12-31", max_results=500),
-    "Solar Energy":           SearchQuery(query="solar energy",          cpc_code=None,   date_from="2015-01-01", date_to="2024-12-31", max_results=500),
+    "Additive Manufacturing": SearchQuery(query="additive manufacturing", cpc_code="B33Y|B29C64",  date_from="2015-01-01", date_to="2024-12-31", max_results=1000),
+    "Lithium-Ion Batteries":  SearchQuery(query="lithium ion battery",   cpc_code="H01M10/0525", date_from="2015-01-01", date_to="2024-12-31", max_results=1000),
+    "Green Hydrogen":         SearchQuery(query="green hydrogen electrolysis", cpc_code="C25B1/04", date_from="2018-01-01", date_to="2024-12-31", max_results=1000),
+    "CRISPR Gene Editing":    SearchQuery(query="CRISPR",               cpc_code="C12N9/22",    date_from="2015-01-01", date_to="2024-12-31", max_results=1000),
+    "Quantum Computing":      SearchQuery(query="quantum computing",     cpc_code="G06N10",      date_from="2018-01-01", date_to="2024-12-31", max_results=1000),
+    "Autonomous Vehicles":    SearchQuery(query="autonomous vehicle",    cpc_code="B60W60",      date_from="2018-01-01", date_to="2024-12-31", max_results=1000),
+    "Large Language Models":  SearchQuery(query="large language model",  cpc_code="G06N3/04",    date_from="2021-01-01", date_to="2024-12-31", max_results=1000),
 }
 
 _DATA_DIR = Path(__file__).parent.parent / "presets_data"

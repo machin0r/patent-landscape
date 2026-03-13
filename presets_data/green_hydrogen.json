@@ -1,0 +1,12 @@
+{
+  "query": {
+    "query": "green hydrogen electrolysis",
+    "cpc_code": "C25B1/04",
+    "date_from": "2018-01-01",
+    "date_to": "2024-12-31",
+    "max_results": 1000
+  },
+  "patents": [],
+  "total_count": 0,
+  "fetched_count": 0
+}

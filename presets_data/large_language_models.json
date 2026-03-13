@@ -1,0 +1,1515 @@
+{
+  "query": {
+    "query": "large language model",
+    "cpc_code": "G06N3/04",
+    "date_from": "2021-01-01",
+    "date_to": "2024-12-31",
+    "max_results": 1000
+  },
+  "patents": [
+    {
+      "patent_id": "CN119202149A",
+      "title": "Long video question and answer method based on multi-round reasoning of large model agent",
+      "filing_date": "2024-07-15",
+      "publication_date": "2024-12-27",
+      "assignees": [
+        "杭州电子科技大学"
+      ],
+      "inventors": [
+        "余宙,",
+        "邢雨晨,",
+        "俞俊,",
+        "范建平"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06N3/04",
+        "G06N3/08",
+        "G06N5/04",
+        "G06V20/46",
+        "Y02T10/40"
+      ],
+      "abstract": "The invention relates to a long video question and answer method based on large model agent multi-round reasoning, an initial key frame sequence is determined according to questions and options, confidence scores of the options are generated, and the confidence scores are used for prompting that a large language model can still obtain relatively reliable answers under the condition that input information is insufficient. The positioned key frames are input into a large model agent together with a text context in a grid splicing form to deduce and predict answers. And the large model agent carries out evaluation based on the currently provided information and the answer prediction process, and determines whether the next round of iteration needs to be carried out to supplement missing visual information or not. According to the self-adaptive multi-round reasoning question and answer, different numbers of video frames required by different types of questions are considered, so that the accuracy and the quality of video question and answer are effectively improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN119226501A",
+      "title": "Data processing method and device, nonvolatile storage medium and electronic equipment",
+      "filing_date": "2024-12-02",
+      "publication_date": "2024-12-31",
+      "assignees": [
+        "北京银行股份有限公司"
+      ],
+      "inventors": [
+        "丁志勇,",
+        "刘佳,",
+        "李博华",
+        "庞博,",
+        "沈雨欣,",
+        "党卯钊,",
+        "魏菊,",
+        "卢苇,",
+        "张志朋,",
+        "贝东昇,",
+        "杨达森,"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F16/338",
+        "G06F40/30",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a data processing method and device, a nonvolatile storage medium and electronic equipment. The method comprises the following steps: receiving input data; searching a preliminary candidate result set corresponding to the input data; performing vectorization processing on the preliminary candidate results in the preliminary candidate result set; sorting vectorization processing results of the preliminary candidate results in the preliminary candidate result set to obtain a first output result of the preset professional knowledge base; determining a task type of the first output result; inputting the first output result of which the task type is the simple task into a first preset large language model to obtain a target output result of the first preset large language model, and inputting the first output result of which the task type is the complex task into a second preset large language model to obtain a target output result of the second preset large language model; and displaying the target output result. According to the method and the device, the technical problem of relatively high response delay caused by limited capability of processing a plurality of requests by a large language model at the same time is solved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "US2024419835A1",
+      "title": "INCORPORATING LARGE LANGUAGE MODEL PROMPTS IN GRAPH QUERY LANGUAGE",
+      "filing_date": "2023-06-14",
+      "publication_date": "2024-12-19",
+      "assignees": [
+        "MICROSOFT TECHNOLOGY LICENSING"
+      ],
+      "inventors": [
+        "KARLBERG, Jan-Ove Almli,",
+        "VALVÅG, Steffen Viken,",
+        "KREUTZER, Tor"
+      ],
+      "cpc_codes": [
+        "G06F16/243",
+        "G06F16/24522",
+        "G06F16/24575",
+        "G06F16/3329",
+        "G06F16/9024",
+        "G06F21/6227",
+        "G06N3/04",
+        "G06N5/022",
+        "G06F2221/2113",
+        "G06F2221/2141"
+      ],
+      "abstract": "Systems and methods are directed to incorporating large language model (LLM) prompts into graph queries using graph query language and executing these graph queries. The system receives a graph query that includes a LLM prompt in the graph query language. The LLM prompt comprises an input context and a query to be answered. Based on the graph query, the system traverses a knowledge graph to obtain context data associated with the input context. The context data may be constrained by access control policies of an enterprise providing the knowledge graph. A context table may be generated using the context data based on the input context indicated in the LLM prompt. The system then invokes an LLM to determine a result by applying the query of the LLM prompt to the context data obtained from the traversal of the knowledge graph. The result is then presented on a user interface of a client device.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN119149718A",
+      "title": "Method and system for relieving illusion of large language model",
+      "filing_date": "2024-11-20",
+      "publication_date": "2024-12-17",
+      "assignees": [
+        "北京智精灵科技有限公司"
+      ],
+      "inventors": [
+        "吴佳良,",
+        "蔡龙军,",
+        "沈一,",
+        "王鹏,",
+        "刘川,",
+        "张子恒"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F16/3346",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention discloses a method and a system for relieving illusion of a large language model. The method comprises the following steps of: obtaining a plurality of candidate words of a tth time step in a large language model; for each candidate word, obtaining a prediction probability of a high-layer neural network in each layer of the large language model; for each candidate word, performing normalization processing on the prediction probability of a middle-layer and high-layer neural network in each layer of the large language model to form cross-layer prediction distribution, and calculating the entropy of the cross-layer prediction distribution as the cross-layer entropy of each candidate word; based on the cross-layer entropy of each candidate word, correcting the initial prediction probability of each candidate word under the t-th time step to obtain the correction probability of each candidate word under the t-th time step; and outputting the candidate word with the highest value of the correction probability as an output result corresponding to the t-th time step. By utilizing the method, the output illusion of the large language model can be effectively eliminated.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "KR102727028B1",
+      "title": "SYSTEM FOR CONVERSING COMMUNICATION PROTOCOL USING LARGE LANGUAGE MODEL AND METHOD FOR THE SAME",
+      "filing_date": "2024-03-19",
+      "publication_date": "2024-11-06",
+      "assignees": [
+        "주식회사 알에이치비콘트롤"
+      ],
+      "inventors": [
+        "김민준"
+      ],
+      "cpc_codes": [
+        "H04L67/12",
+        "H04L69/08",
+        "G06F40/40",
+        "G06N3/04"
+      ],
+      "abstract": "According to embodiments of the present invention, an apparatus for converting a communication protocol comprises: a receiving unit for receiving first data based on a first protocol from a first industrial device by a communication unit; a protocol conversion unit for converting the first data into second data based on a second protocol by the protocol conversion unit; and a transmission unit for transmitting the converted second data to a second industrial device. The protocol conversion unit may include an artificial intelligence unit for receiving data based on the first protocol and converting the data into data based on the second protocol.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118966208A",
+      "title": "Self-reflection cue word optimization method and system based on large language model",
+      "filing_date": "2024-10-16",
+      "publication_date": "2024-11-15",
+      "assignees": [
+        "南京云创大数据科技股份有限公司"
+      ],
+      "inventors": [
+        "刘鹏,",
+        "张真,",
+        "王美民,",
+        "于可汗,",
+        "徐贺龙,",
+        "秦恩泉"
+      ],
+      "cpc_codes": [
+        "G06F40/237",
+        "G06F40/284",
+        "G06N3/04",
+        "G06N5/022"
+      ],
+      "abstract": "The invention provides a self-reflection cue word optimization method and system based on a large language model, and relates to the field of artificial intelligence. The method comprises the following steps: acquiring an initialized cue word template, and executing a set period according to a preset data set to obtain a plurality of cue word cases; auditing the cue word cases by adopting a large language model so as to classify the cue word cases into a correct sample set and an error sample set, and establishing an optimized sample set after uniform sampling; a cue word revision template is constructed, the cue word use case is revised according to the optimized sample set, and a plurality of new cue words are generated; evaluating the plurality of new cue words, and screening new cue words required by the target; the new cue word is verified, and when the verification result exceeds the evaluation result before revision, the cue word template is updated; and otherwise, repeating the cue word optimization process until the obtained new cue word meets the optimization target. According to the method, asynchronous and timely updating of the cue word can be realized, and the cost of optimizing the cue word by manual intervention is reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118964605A",
+      "title": "Text processing method and device, equipment and medium",
+      "filing_date": "2024-08-20",
+      "publication_date": "2024-11-15",
+      "assignees": [
+        "中国建设银行股份有限公司",
+        "建信金融科技有限责任公司"
+      ],
+      "inventors": [
+        "戴菀庭,",
+        "聂砂,",
+        "罗奕康,",
+        "丁苏苏,",
+        "郑江"
+      ],
+      "cpc_codes": [
+        "G06F16/345",
+        "G06F16/35",
+        "G06F40/211",
+        "G06F40/30",
+        "G06N3/04"
+      ],
+      "abstract": "The invention relates to the field of data processing, in particular to a text processing method and device, equipment and a medium, and is used for solving the problem that when a single model is used for classifying and extracting statement information in an original text, a statement corresponding to a certain type is likely to be missing. According to the method, a first group of multiple trained language models can be obtained, each language model is used for judging one statement type, an original text is input into the multiple language models, the statement type of each statement in the original text output by each language model can be obtained, and based on the statement type corresponding to each statement, the statement type of each statement in the original text can be obtained. And classifying and extracting the plurality of statements contained in the original text. According to the method, the plurality of pre-training language models are prepared, and each pre-training language model only needs to judge whether the statement belongs to one type or not, so that the situation that the type is easy to lose when a single model is used is avoided, and the classification accuracy can be improved by using the trained large language model.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118964525A",
+      "title": "Large language model fine tuning instruction set construction method, device and equipment",
+      "filing_date": "2024-08-19",
+      "publication_date": "2024-11-15",
+      "assignees": [
+        "四维创智 北京 科技发展有限公司"
+      ],
+      "inventors": [
+        "颜诗羚,",
+        "孙基栩,",
+        "司红星"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06F18/22",
+        "G06F40/284",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention discloses a large language model fine tuning instruction set construction method, device and equipment, and the method comprises the steps: collecting professional knowledge articles disclosed by the Internet; similarity matching is carried out on the collected articles based on a Word2Vec model and a cosine similarity algorithm, the articles with high similarity scores are filtered, and the longest text in the similar articles is reserved as a training data extraction sample; constructing prompt phrases, and extracting key knowledge points from the filtered article by adopting a large language model; generating a preliminary training data set crossing multiple dimensions according to each knowledge point; and traversing the preliminary training data set, performing Jaccard similarity coefficient matching on each element, and filtering the elements with the similarity coefficient of 0.85 or above to form final training data. According to the technical scheme, the diversity of instruction sets is improved, and a high-quality training data set is formed.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118916492A",
+      "title": "Short text entity sentiment analysis method and equipment",
+      "filing_date": "2024-07-16",
+      "publication_date": "2024-11-08",
+      "assignees": [
+        "蜜度科技股份有限公司"
+      ],
+      "inventors": [
+        "杨子昭"
+      ],
+      "cpc_codes": [
+        "G06F16/3331",
+        "G06F16/367",
+        "G06N3/04",
+        "G06N3/0895"
+      ],
+      "abstract": "The invention aims at providing a short text entity sentiment analysis method and device.According to the short text entity sentiment analysis method, entity extraction is conducted on an original short text by using a first prompt in combination with a large language model, and a short text entity is obtained; the short text entity and the original short text are combined in a knowledge base for retrieval, and a retrieval text is obtained; and inputting the original short text, the retrieval text, the short text entity and the second prompt into the large language model, and performing sentiment analysis to obtain an entity sentiment analysis result. Therefore, the generalization ability of the model is improved, and the model can adapt to sentiment analysis requirements of different fields and data sets; by combining the extracted entities with information in the knowledge base, the situation and the emotion background of the entities can be more accurately understood, so that the granularity of emotion analysis is improved; the emotion of a specific entity can be analyzed more accurately.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118885615A",
+      "title": "Public opinion analysis device and method based on large language model",
+      "filing_date": "2024-08-05",
+      "publication_date": "2024-11-01",
+      "assignees": [
+        "上海数珩信息科技股份有限公司"
+      ],
+      "inventors": [
+        "刘易韩"
+      ],
+      "cpc_codes": [
+        "G06F9/45558",
+        "G06F9/5027",
+        "G06F9/5083",
+        "G06F9/546",
+        "G06F16/31",
+        "G06F16/35",
+        "G06F40/289",
+        "G06F40/30",
+        "G06F40/44",
+        "G06N3/04",
+        "G06N20/00",
+        "G06F2209/5011",
+        "G06F2209/547",
+        "G06F2209/548"
+      ],
+      "abstract": "The invention relates to a public opinion analysis device and method based on a large language model, and the device comprises a batch processing public opinion module which is used for dividing a large amount of received public opinion information into a plurality of batches so as to carry out the next processing; the public opinion preprocessing module is used for cleaning and standardizing the public opinion information subjected to batch processing to enable the public opinion information to be suitable for being used as input of a machine learning model; the public opinion tuning model module is used for analyzing and modeling the preprocessed public opinion data by using a machine learning algorithm; the public opinion storage module is used for storing the processed public opinion data and the analysis result in a database for subsequent access and analysis; compared with the prior art, the method has the advantages that the bottleneck of the traditional technology can be broken through, the public opinion dynamics can be quickly and accurately captured and analyzed in the numerous and complicated network environment, and the technical problems of improving the analysis precision, enhancing the real-time processing capability, expanding the efficient processing scale of large data volume and the like in the current public opinion analysis field are solved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118885597A",
+      "title": "Text question-answering method and device based on miniaturized large model",
+      "filing_date": "2024-09-29",
+      "publication_date": "2024-11-01",
+      "assignees": [
+        "苏州元脑智能科技有限公司"
+      ],
+      "inventors": [
+        "王棣"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F40/284",
+        "G06F40/295",
+        "G06N3/04",
+        "G06N3/082"
+      ],
+      "abstract": "The invention provides a text question and answer method and device based on a small-sized large model, and relates to the technical field of artificial intelligence. Inputting the input text into the miniaturized large language model to obtain a prediction reply output by the miniaturized large language model; according to the miniaturized large language model, fine tuning is carried out on a large language model through limited field supervised fine tuning SFT data, pruning is carried out on the model after fine tuning in combination with a model fine tuning result, and fine tuning is carried out on the model after pruning through universal SFT data. And pruning the pruned model after fine adjustment in combination with a pruning model fine adjustment result. According to the method, the large language model is finely adjusted and pruned by utilizing the limited field SFT data and the general SFT data, so that the model forgets important parameters in general knowledge while adapting to language characteristics and knowledge requirements of a specific field, and the parameter quantity and the calculation complexity of the model are reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118779095A",
+      "title": "Large language model training acceleration method",
+      "filing_date": "2024-06-11",
+      "publication_date": "2024-10-15",
+      "assignees": [
+        "中国电子科技集团有限公司电子科学研究院"
+      ],
+      "inventors": [
+        "董琦,",
+        "朱仕通,",
+        "刘欣雨"
+      ],
+      "cpc_codes": [
+        "G06F9/505",
+        "G06F9/5083",
+        "G06N3/04",
+        "G06N3/0985"
+      ],
+      "abstract": "The invention provides a large language model training acceleration method, which comprises the following steps of: performing mathematical modeling on different network layers of a large model, analyzing parameter quantities of corresponding layers, and calculating calculation quantities of different layers, wherein the model parameter quantities refer to the quantity of parameters capable of being learned and adjusted in a neural network or machine learning model, and the model parameter quantities refer to the quantity of parameters capable of being learned and adjusted in the neural network or machine learning model; the parameters comprise weights and offsets, the weights and the offsets can be continuously updated in the training process to optimize the performance of the model, the number of floating-point number operation times is represented by the model calculation amount through FLOPs, and the calculation amount is measured. According to the large language model training acceleration method provided by the invention, resource occupation in large model training can be accurately evaluated, further analysis is carried out to find a bottleneck in large model training, and a researcher is helped to provide a large model acceleration training method; the method is of great significance to analysis and optimization training in the field of large models.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118734970A",
+      "title": "Speculative decoding method and device in large language model, equipment and medium",
+      "filing_date": "2024-06-24",
+      "publication_date": "2024-10-01",
+      "assignees": [
+        "上海燧原科技股份有限公司"
+      ],
+      "inventors": [
+        "廖金龙,",
+        "吴长平,",
+        "梁维斌,",
+        "姚建国"
+      ],
+      "cpc_codes": [
+        "G06N3/04",
+        "G06N3/092",
+        "G06N5/041"
+      ],
+      "abstract": "The embodiment of the invention discloses a speculative decoding method and device in a large language model, equipment and a medium. The method comprises the following steps: reading historical text information in a memory, and transmitting the historical text information to a calculation unit; executing the following steps in the calculation unit: inputting the historical text information into a preset length predictor to obtain a reasoning length; inputting the reasoning length and the historical text information into a preset speculative decoding model to obtain predicted text information of which the number is the same as that of the reasoning length; inputting the historical text information into a large language model to obtain target text information output by the large language model; inputting the historical text information, the target text information and each piece of prediction text information into a large language model for verification to obtain target prediction text information with correct reasoning; and performing iterative training according to the historical text information and the target prediction text information to obtain a target length predictor and a target speculative decoding model. According to the method, the reasoning length is considered in speculative decoding, and the model reasoning performance can be improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118627995A",
+      "title": "Visual logistics system generation platform and application method thereof",
+      "filing_date": "2024-07-18",
+      "publication_date": "2024-09-10",
+      "assignees": [
+        "深圳市睿图斯科技有限公司"
+      ],
+      "inventors": [
+        "李浩,",
+        "蔡元哲,",
+        "何立群"
+      ],
+      "cpc_codes": [
+        "G06Q10/04",
+        "G06Q10/0631",
+        "G06Q10/083",
+        "G06Q10/0833",
+        "G06Q10/087",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention relates to the technical field of logistics, in particular to a visual logistics system generation platform and an application method thereof, and the platform comprises an order management module which is used for receiving and processing target cargo order information; the automatic storage module is used for automatically distributing a target storage area and a target storage position according to the target cargo order information; the AI intelligent distribution module is used for determining an optimal distribution vehicle according to the target storage position determined by the automatic storage module; and the real-time logistics tracking module is used for monitoring the real-time logistics duration of the goods in real time in the distribution process after the AI intelligent distribution module determines the optimal distribution vehicle, and determining whether to carry out abnormal logistics early warning or not according to the real-time logistics duration of the goods. And the intelligent visualization module is used for carrying out intelligent visualization management on the logistics process based on the AI large language model technology and the Internet of Things technology. According to the invention, automation, intellectualization and refinement of logistics management are realized, the efficiency and accuracy of logistics management are improved, and the operation cost is reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118607579A",
+      "title": "Machine learning algorithm improvement method and system based on large language model",
+      "filing_date": "2024-06-13",
+      "publication_date": "2024-09-06",
+      "assignees": [
+        "福建亿榕信息技术有限公司",
+        "国网信息通信产业集团有限公司"
+      ],
+      "inventors": [
+        "郑耀松,",
+        "庄莉,",
+        "梁懿,",
+        "王秋琳,",
+        "吴佩颖"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/334",
+        "G06F16/345",
+        "G06N3/04",
+        "G06N3/08",
+        "G06N5/045"
+      ],
+      "abstract": "The invention discloses a machine learning algorithm improvement method and system based on a large language model, and the method comprises the steps: inputting an analysis prompt and a technical document into the large language model, and generating an analysis result of an existing machine learning algorithm; based on an analysis result, potential innovation points are mined by utilizing a large language model; generating a new machine learning algorithm by using a meta-learning strategy by using a large language model; combining a large language model and a model interpretation tool to obtain the feature contribution degree of the machine learning algorithm; generating a model fusion strategy by using a large language model, and combining prediction results of a plurality of newly generated machine learning algorithms; automatically generating a feature engineering strategy by using a large language model, and inputting the generated feature engineering strategy into an automatic feature tool for feature extraction; and training and evaluating the final machine learning algorithm by using the training and verification data set. The existing machine learning algorithm is analyzed by using the large language model, so that the performance and the accuracy of the machine learning algorithm are improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118521295A",
+      "title": "Intelligent visual monitoring and maintenance system construction method, device and system",
+      "filing_date": "2024-05-28",
+      "publication_date": "2024-08-20",
+      "assignees": [
+        "清华大学"
+      ],
+      "inventors": [
+        "李彦夫,",
+        "王欢"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06F18/2113",
+        "G06F18/213",
+        "G06F18/22",
+        "G06F40/126",
+        "G06F40/166",
+        "G06F40/186",
+        "G06N3/04",
+        "G06N3/045",
+        "G06N3/047",
+        "G06N3/08",
+        "G06N3/084",
+        "G06N3/096",
+        "G06N5/02",
+        "G06N5/022",
+        "G06N5/04",
+        "G06N20/00",
+        "G06Q10/20",
+        "G06T7/0004",
+        "G06V10/82",
+        "G06V20/52",
+        "G06V20/70",
+        "G06T2207/30108",
+        "G06T2207/30232"
+      ],
+      "abstract": "The invention discloses an intelligent visual monitoring and maintenance system construction method, device and system.The construction method comprises the steps that according to target domain visual monitoring information, a preset image-text understanding model is optimized through a double-stage fine tuning strategy, and a target domain image-text understanding model is obtained, the double-stage fine tuning strategy comprises first-stage comparative learning and second-stage low-rank adaptation; constructing an operation and maintenance decision-making system based on the target domain knowledge base and the large language model; according to the target domain image-text understanding model and the operation and maintenance decision system, an intelligent visual monitoring and maintenance system of the target domain is constructed, robustness understanding of visual images is achieved, a target domain knowledge base enables a large language model, the large language model masters technical knowledge and operation and maintenance decision information of the target domain, and the operation and maintenance decision information of the target domain is improved. The operation and maintenance decision suggestions are intelligently generated, the method adapts to the operation environment of the target field, the maintenance cost is reduced, the safety and reliability of equipment can be guaranteed, and the intelligent level and the operation and maintenance efficiency of the target field are improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118504563A",
+      "title": "Named entity recognition method and system based on large language model",
+      "filing_date": "2024-04-19",
+      "publication_date": "2024-08-16",
+      "assignees": [
+        "中通服咨询设计研究院有限公司"
+      ],
+      "inventors": [
+        "王昕岩,",
+        "沈昊宇",
+        "邓曦,",
+        "朱强,",
+        "袁源,",
+        "朱晨鸣,",
+        "石启良,",
+        "张洪良,",
+        "陈建,",
+        "陆昶谕,"
+      ],
+      "cpc_codes": [
+        "G06F16/31",
+        "G06F16/3329",
+        "G06F16/345",
+        "G06F16/35",
+        "G06F40/186",
+        "G06F40/289",
+        "G06F40/295",
+        "G06N3/04"
+      ],
+      "abstract": "The invention provides a named entity recognition method and system based on a large language model, and the method comprises the steps: carrying out the optimization of a LangChain architecture; designing a cue word template; designing a big language model abstract extractor and a big language model entity extractor; constructing a vectorization database; and outputting a named entity recognition result of the to-be-recognized document according to a named entity recognition task input by a user by using the cue word template, the optimized LangChain architecture, the large language model entity extractor and a vectorization database, thereby completing named entity recognition based on the large language model. The system is used for implementing the method and comprises a document preprocessing module, a vectorization module and a named entity recognition module.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118427319A",
+      "title": "Question and answer method and device, storage medium and computing equipment",
+      "filing_date": "2024-01-23",
+      "publication_date": "2024-08-02",
+      "assignees": [
+        "华院计算技术 上海 股份有限公司"
+      ],
+      "inventors": [
+        "蔡华,",
+        "李帅帅,",
+        "史可欢,",
+        "王浩然,",
+        "夏天,",
+        "赵爽"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/367",
+        "G06N3/04",
+        "G06N3/08",
+        "G06N5/02",
+        "G06N5/04"
+      ],
+      "abstract": "The invention provides a question and answer method and device, a storage medium and computing equipment, and the method comprises the steps: obtaining an analogy example and a target question, the analogy example comprising an example question and an example answer; predicting a potential relationship between the example question and the example answer; searching a plurality of candidate answers having a potential relationship with the target question in a knowledge graph; and determining a target answer according to the potential relationship and a candidate relationship between the target question and the plurality of candidate answers. The invention provides a scheme for improving question and answer accuracy of a large language model.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118366075A",
+      "title": "Video identification method and device, equipment and storage medium",
+      "filing_date": "2024-04-02",
+      "publication_date": "2024-07-19",
+      "assignees": [
+        "北京邮电大学"
+      ],
+      "inventors": [
+        "南国顺,",
+        "杜航,",
+        "崔琪楣,",
+        "张嘉阳,",
+        "谢滨竹,",
+        "张驷乘,",
+        "许峻瑞,",
+        "陶小峰"
+      ],
+      "cpc_codes": [
+        "G06N3/04",
+        "G06V10/761",
+        "G06V10/82",
+        "G06V20/46",
+        "G06V20/49"
+      ],
+      "abstract": "The invention provides a video recognition method and device, equipment and a storage medium. The method comprises the steps of obtaining to-be-recognized video data and key information corresponding to the video data; extracting key video data corresponding to the key information in the video data; acquiring prompt information for the identification result; determining target video data corresponding to the prompt information in the key video data; and sending the target video data and the prompt information to the large language model, and outputting an identification result for the prompt information. According to the embodiment of the invention, by combining the prompt information of the identification result, the more accurate identification result can be output, and by processing the video data, the identified video data is small in data volume and covers key data, and the identification efficiency is high.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118350370A",
+      "title": "Named entity recognition and conversion method and system based on large language model",
+      "filing_date": "2024-04-25",
+      "publication_date": "2024-07-16",
+      "assignees": [
+        "浪潮通信信息系统有限公司"
+      ],
+      "inventors": [
+        "高德亮,",
+        "张明星"
+      ],
+      "cpc_codes": [
+        "G06F16/334",
+        "G06F40/151",
+        "G06F40/186",
+        "G06F40/295",
+        "G06N3/04"
+      ],
+      "abstract": "The invention relates to the technical field of artificial intelligence, in particular to a named entity recognition and conversion method and system based on a large language model, and the method comprises the following steps: constructing an entity library and a vector library; constructing an entity identification fine tuning data set; finely adjusting the large model; identifying a large model entity; performing AC accurate retrieval, and segmenting the output of S4; performing vector similarity retrieval; special entity conversion; and finally integrating, namely de-duplicating and sequencing the results of the steps S5, S6 and S7, converting the results into json formats, and outputting the json formats. The named entity recognition and conversion method and system based on the large language model have the beneficial effects that the large model is finely adjusted by using data of a specific business scene, so that the large model has the capability of recognizing entities in a vertical field, the large model also has a certain reasoning capability, entities which are not in a training set can be well recognized, and the recognition efficiency is improved. And further adjusting the identification result of the large model by adopting AC accurate retrieval and vector similarity retrieval modes.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118333236A",
+      "title": "Enterprise behavior fraud risk prediction method and device and electronic equipment",
+      "filing_date": "2024-05-20",
+      "publication_date": "2024-07-12",
+      "assignees": [
+        "上海冰鉴信息科技有限公司"
+      ],
+      "inventors": [
+        "顾凌云,",
+        "张涛,",
+        "胡诗卉,",
+        "潘峻"
+      ],
+      "cpc_codes": [
+        "G06F18/25",
+        "G06N3/04",
+        "G06N3/0895",
+        "G06Q10/04",
+        "G06Q10/0635"
+      ],
+      "abstract": "The invention relates to an enterprise behavior fraud risk prediction method and device and electronic equipment, and the method comprises the steps: converting structured data in enterprise historical behavior data into a structured data text language in a unified format according to a format preset for the structured data; inputting the structured data text language and the unstructured data in the enterprise historical behavior data into the behavior fraud risk prediction big language model for fusion to obtain an enterprise behavior fraud risk prediction result, and performing self-pre-training by the behavior fraud risk prediction big language model through a self-supervised learning mode to obtain an enterprise behavior fraud risk prediction result; and performing fine tuning training by using a text corpus. The data meaning can be mined by using the behavior fraud risk prediction large language model, and the limitation of single feature risk prediction is broken, so that the behavior fraud risk of the enterprise is more comprehensively measured. And the structured data is directly converted into languages, and the languages are supplemented with unstructured text data, so that the languages can be used as input of the whole model, and two models do not need to be established. The behavior fraud risk prediction big language model can output a behavior risk prediction result. The understanding and the use are convenient.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118313456A",
+      "title": "Large model cache-based speculation reasoning acceleration method",
+      "filing_date": "2024-03-07",
+      "publication_date": "2024-07-09",
+      "assignees": [
+        "北京潞晨科技有限公司"
+      ],
+      "inventors": [
+        "杜存宵,",
+        "徐远琛,",
+        "李升桂,",
+        "柳泓鑫,",
+        "卞正达,",
+        "李永彬,",
+        "麦思琪,",
+        "崔子源,",
+        "李彤"
+      ],
+      "cpc_codes": [
+        "G06N3/04",
+        "G06N3/082",
+        "G06N5/04"
+      ],
+      "abstract": "The invention discloses a speculation reasoning acceleration method based on a large model cache. The method specifically comprises the following steps: S1, model architecture design: firstly, designing a basic architecture of a small language model; s2, data preparation: collecting and preprocessing data for training a model; s3, training process: training the model by using a deep learning framework; s4, integrating a large language model: integrating the trained small language model with a pre-trained large language model, so that speculative decoding can be carried out by utilizing KV cache of the large language model; the invention relates to the technical field of speculation reasoning. According to the large model cache-based speculative reasoning acceleration method, the practicability of a small model is improved, a more efficient and more accurate solution is provided for various language processing tasks, acceleration within 1.5-2.0 times of large model reasoning is provided, the running time is greatly shortened, the occupation of a video memory of the small model is not increased, and the large model cache-based speculative reasoning acceleration method is suitable for large-scale popularization and application. And extra video memory occupation is avoided.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118260389A",
+      "title": "Information output method and device, electronic equipment and storage medium",
+      "filing_date": "2024-01-30",
+      "publication_date": "2024-06-28",
+      "assignees": [
+        "北京百川智能科技有限公司"
+      ],
+      "inventors": [
+        "牛琳琳"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F16/335",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "Embodiments of the invention provide an information output method and apparatus, an electronic device and a storage medium. The method comprises the steps of obtaining input information of a user in a dialogue interface; automatically generating first output information and second output information based on the input information, the first output information and the second output information having different human-set attributes; and adjacently displaying the first output information and the second output information in the same reply information of the dialogue interface in different display modes. According to the method, different output information generated based on different personal attributes can be generated based on input information of a user through a large language model, and stylization of reply information of the large language model can be improved by outputting different output information reflecting character difference bodies of virtual assistants; according to the embodiment of the invention, different output information is displayed in different display modes, so that the user can feel more personified and fresher reply content of the virtual assistant besides receiving the reply content of the regular and medium moments in the virtual assistant, and the chat experience of the user is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118229383A",
+      "title": "Financial product recommendation method and device, electronic equipment and storage medium",
+      "filing_date": "2024-03-27",
+      "publication_date": "2024-06-21",
+      "assignees": [
+        "中国工商银行股份有限公司"
+      ],
+      "inventors": [
+        "陈雯,",
+        "曾钊创,",
+        "姚新亮,",
+        "罗强"
+      ],
+      "cpc_codes": [
+        "G06F18/22",
+        "G06N3/04",
+        "G06N3/084",
+        "G06Q30/0631",
+        "G06Q40/06"
+      ],
+      "abstract": "The invention discloses a financial product recommendation method and device, electronic equipment and a storage medium, and relates to the field of financial science and technology. The method comprises the steps that the similarity between each financial product in N financial products and a first financial product consulted by a user and the number of users of each financial product in the N financial products are acquired; screening M financial products from the N financial products as M second financial products according to the similarity and/or the number of users; screening the M second financial products to obtain X second financial products of which the product characteristics are matched with the user portrait characteristics and the historical behavior characteristics of the user as X third financial products; and generating recommendation score and recommendation reason information for each third financial product through a large language model according to the user information of the user and the product information of each third financial product. The technical problem that in the prior art, when financial products are recommended, interpretability is poor is solved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118228734A",
+      "title": "Medical term normalization method for data enhancement based on large language model",
+      "filing_date": "2024-03-08",
+      "publication_date": "2024-06-21",
+      "assignees": [
+        "浙江大学"
+      ],
+      "inventors": [
+        "梁国艳,",
+        "戴振龙,",
+        "崔奥明,",
+        "王贵宣,",
+        "陈静远,",
+        "宛袁玉,",
+        "姚畅"
+      ],
+      "cpc_codes": [
+        "G06F17/16",
+        "G06F18/22",
+        "G06F18/25",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N3/084"
+      ],
+      "abstract": "The invention discloses a medical term normalization method for data enhancement based on a large language model. The method comprises the following steps: 1) performing data cleaning on data in a Chinese medical term normalized data set to obtain standardized original data; 2) performing data enhancement on the basis of the standardized original data obtained in the step 1) by adopting a large language model to obtain enhanced data; 3) constructing a Med-Term-Norm neural network model; 4) training the neural network model in the step 3); and 5) using the trained neural network model to predict the input mention, and normalizing the mention into a term closest to the mention. According to the method, a large amount of priori knowledge is introduced into a Med-Term-Norm neural network model in the form of a large language model and a pre-training model BERT, and the problem that vocabularies lack contexts is solved; in addition, the trained neural network model can be utilized to carry out normalized term prediction on the input mention.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118210886A",
+      "title": "Information interaction method and device, electronic equipment and storage medium",
+      "filing_date": "2024-02-07",
+      "publication_date": "2024-06-18",
+      "assignees": [
+        "麒麟合盛网络技术股份有限公司"
+      ],
+      "inventors": [
+        "李涛,",
+        "刘祥,",
+        "张旭"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/90344",
+        "G06N3/04"
+      ],
+      "abstract": "The embodiment of the invention provides an information interaction method and device, electronic equipment and a storage medium, and the method comprises the steps: determining a first prompt word set based on a user input statement of a target user and long-memory portrait information of the target user; generating first input data based on the user input statement and the first prompt word set; inputting the first input data into a preset large language model for question and answer recognition to obtain an intelligent reply statement of the statement input by the user; outputting an intelligent reply statement on the visual interaction interface; therefore, the historical behavior habits which are matched based on the long memory portrait information of the target user and are related to the user input statement are used as the cue words to be input into the preset large language model to obtain the intelligent reply statement, so that the intelligent reply statement can be more consistent with the current actual demand of the target user; therefore, the interaction experience of the target user is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118210895A",
+      "title": "Language large model training method, system and device and computer readable storage medium",
+      "filing_date": "2024-03-22",
+      "publication_date": "2024-06-18",
+      "assignees": [
+        "武汉大学"
+      ],
+      "inventors": [
+        "刘菊华,",
+        "王康,",
+        "钟起煌,",
+        "李海韵"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F40/186",
+        "G06N3/04",
+        "G06N3/08",
+        "G06N5/04"
+      ],
+      "abstract": "A large language model training method, system and device and a computer readable storage medium belong to the field of cue word engineering of large language models, and the method comprises the following steps: splicing a first cue word template and task problem data, inputting the spliced first cue word template and task problem data into a large language model, and processing the spliced first cue word template and task problem data to obtain a core problem; splicing the second cue word template and task problem data, and inputting the spliced second cue word template and task problem data into a language large model for processing to obtain problem solving information of the core problem; splicing the third cue word template and task question data, and inputting the spliced third cue word template and task question data into a language large model for processing to obtain an initial answer; a fourth cue word template is input into the language large model for processing, a final answer is obtained, the fourth cue word template comprises task question data, core questions, question solving information and initial answers, and a final answer prompt is obtained from the initial answers; and optimizing the language large model according to the final answer and the task answer data. According to the method, the reasoning precision and applicability can be improved while the model efficiency is kept.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "WO2024258602A1",
+      "title": "INCORPORATING LARGE LANGUAGE MODEL PROMPTS IN GRAPH QUERY LANGUAGE",
+      "filing_date": "2024-05-29",
+      "publication_date": "2024-12-19",
+      "assignees": [
+        "MICROSOFT TECHNOLOGY LICENSING"
+      ],
+      "inventors": [
+        "KARLBERG, Jan-Ove Almli,",
+        "VALVÅG, Steffen Viken,",
+        "KREUTZER, Tor"
+      ],
+      "cpc_codes": [
+        "G06F16/243",
+        "G06F16/24522",
+        "G06F16/24575",
+        "G06F16/3329",
+        "G06F16/9024",
+        "G06F21/6227",
+        "G06N3/04",
+        "G06N5/022",
+        "G06F2221/2113",
+        "G06F2221/2141"
+      ],
+      "abstract": "Systems and methods are directed to incorporating large language model (LLM) prompts into graph queries using graph query language and executing these graph queries. The system receives a graph query that includes a LLM prompt in the graph query language. The LLM prompt comprises an input context and a query to be answered. The system traverses a knowledge graph to obtain context data associated with the input context. The context data may be constrained by access control policies of an enterprise providing the knowledge graph. A context table may be generated using the context data based on the input context indicated in the LLM prompt. The system then invokes an LLM to determine a result by applying the query of the LLM prompt to the context data obtained from the traversal of the knowledge graph. The result is then presented on a user interface of a client device.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118170983A",
+      "title": "Information recommendation method, device and system, electronic equipment and storage medium",
+      "filing_date": "2024-03-25",
+      "publication_date": "2024-06-11",
+      "assignees": [
+        "中国电信股份有限公司"
+      ],
+      "inventors": [
+        "郭龙缘,",
+        "李军伟,",
+        "陈登正,",
+        "傅宁琪,",
+        "兰丽湖,",
+        "余雪芬,",
+        "卢煜"
+      ],
+      "cpc_codes": [
+        "G06F16/9535",
+        "G06F18/22",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N3/092",
+        "G06Q30/014",
+        "G06Q30/0201",
+        "G06Q30/0631"
+      ],
+      "abstract": "The invention discloses an information recommendation method, device and system, electronic equipment and a storage medium. The method comprises the following steps: acquiring a query object; according to the recall channel, performing recall processing on candidate objects in the system to obtain an initial subset; determining a correlation degree score between each candidate object in the initial subset and the query object, and determining a target recommendation set according to the correlation degree score; and determining a recommendation reason corresponding to each candidate object in the target recommendation set according to each candidate object in the target recommendation set and the query object by adopting a large language model, and determining the recommendation reason and the target recommendation set as a recommendation result corresponding to the query object. The technical problems of low business capability promotion efficiency and poor accuracy caused by lack of integrated analysis of own business capability and market demands in the business sales promotion process at present are solved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118152529A",
+      "title": "Problem generation method and device based on context information, equipment and medium",
+      "filing_date": "2024-02-28",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "中国科学院自动化研究所"
+      ],
+      "inventors": [
+        "徐博,",
+        "张清扬,",
+        "杜佳鸿,",
+        "王燕娜,",
+        "徐波"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06N3/04"
+      ],
+      "abstract": "The invention provides a problem generation method and device based on context information, equipment and a medium, and belongs to the technical field of natural language process.The method comprises the steps that an initial problem and context information corresponding to the initial problem are obtained; target information is selected from a pre-constructed prompt library to extract a prompt prompt, the target information extraction prompt and the context information are input into the first large language model, and key information of the context information output by the first large language model is obtained; and selecting a target question evolution prompt from the prompt library, and inputting the initial question, the key information and the target question evolution prompt into a second large language model to obtain an evolved question of the initial question output by the second large language model. According to the problem generation method and device based on the context information, the equipment and the medium provided by the invention, the problem data set with strong diversity and large scale can be more effectively generated, and the flexibility and the adaptability are strong.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118154353A",
+      "title": "Complex energy system modeling method based on large language model and physical information neural network",
+      "filing_date": "2024-03-19",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "浙江大学"
+      ],
+      "inventors": [
+        "林小杰,",
+        "章宁,",
+        "钟崴"
+      ],
+      "cpc_codes": [
+        "G06F18/214",
+        "G06N3/04",
+        "G06N3/08",
+        "G06Q50/06"
+      ],
+      "abstract": "The invention discloses a complex energy system modeling method based on a large language model and a physical information neural network. According to the complex energy system model constructed based on the method, loss items corresponding to multiple energy forms can be updated under different iterations according to weights provided by a large language model. Compared with a traditional modeling method, the provided method can consider the states of multiple energy forms under a complex energy system, and the generalization of the model is improved; compared with a manual fine tuning method, the method provided by the invention can enable the model to adapt to training stability under operation data of different initial conditions and boundary conditions.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118152584A",
+      "title": "Business processing system, business processing method and related device",
+      "filing_date": "2024-01-31",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "深圳市和讯华谷信息技术有限公司"
+      ],
+      "inventors": [
+        "曾祥嵩,",
+        "周南"
+      ],
+      "cpc_codes": [
+        "G06F16/35",
+        "G06F16/36",
+        "G06F40/186",
+        "G06F40/289",
+        "G06F40/30",
+        "G06N3/04",
+        "G06Q10/103"
+      ],
+      "abstract": "The invention discloses a service processing system, a service processing method and a related device. The business processing system comprises a first large language model used for preprocessing obtained first business data to obtain second business data in a preset format; the second large language model is used for receiving the second business data, splitting the second business data based on a first shunting condition generated by different first preset prompt words to obtain at least one piece of third business data, and shunting the third business data to business logic modules corresponding to the first preset prompt words; and the business logic module is used for performing business logic processing on the third business data. Through the above mode, the method can achieve the efficient and reliable processing of a complex business process, and is higher in flexibility, adaptability, expandability and maintainability.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118152562A",
+      "title": "Data distribution method, data distributor, system and related device",
+      "filing_date": "2024-01-31",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "深圳市和讯华谷信息技术有限公司"
+      ],
+      "inventors": [
+        "曾祥嵩,",
+        "周南"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06F16/35",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a data distribution method, a data distributor, a system and a related device. The data distribution method comprises the steps of obtaining original text data, calling a large language model to classify the original text data so as to split first sub-text data matched with a preset classification prompt word, and distributing the first sub-text data to a branch processing flow corresponding to the preset classification prompt word. Through the method, the semantic text data can be effectively and reliably processed, the adaptability, flexibility and comprehensiveness of data distribution can be effectively improved, allocation of computing resources is optimized, and the computing power cost is reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118152287A",
+      "title": "Rich text code review method and system based on large language model and medium",
+      "filing_date": "2024-03-18",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "浙江大学"
+      ],
+      "inventors": [
+        "肖俊,",
+        "黄贤山,",
+        "王朝"
+      ],
+      "cpc_codes": [
+        "G06F8/427",
+        "G06F11/3604",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention discloses a rich text code review method and system based on a large language model, a medium and equipment, and mainly aims at code review of complex rich text documents. According to the method, knowledge bases of different programming languages including grammar, sentence patterns and the like are constructed in advance, and corresponding code review cues are designed for different programming languages to serve as extra knowledge of a large language model; the method comprises the following steps: acquiring to-be-reviewed rich text data, extracting code contents in a rich text by using a regular matching method, performing regular analysis matching on the rich text data, determining a programming language of each code block in the rich text data, and extracting contents of each code block; and inputting each code block and a code review cue word into the fine-tuned large language model, and finally outputting a code review opinion of each code block by utilizing the strong text understanding capability of the large language model. In addition, deeper field training and code task fine adjustment are carried out on an existing large model, and the code capability of the existing large model is enhanced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118152556A",
+      "title": "Rich text summarization method and system based on large language model, medium and equipment",
+      "filing_date": "2024-03-18",
+      "publication_date": "2024-06-07",
+      "assignees": [
+        "浙江大学"
+      ],
+      "inventors": [
+        "王朝,",
+        "黄贤山,",
+        "肖俊"
+      ],
+      "cpc_codes": [
+        "G06F16/345",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention discloses a rich text summarization method and system based on a large language model, a medium and equipment. The method specifically comprises the following steps: firstly, acquiring rich text data, and designing a replacement rule of non-text elements in the rich text data; non-text elements in the rich text data are replaced through regular expression matching and rule matching, and only plain texts and code blocks are left in the replaced rich text data; and inputting the replaced rich text data into the fine-tuned large language model, and outputting rich text abstract contents by the large language model. According to the method, a set of rich text element replacement rules is designed and implemented in a rich text through regular matching and rule matching, meanwhile, retraining of related tasks including news abstracts, code abstracts and the like is conducted on a large language model, and efficient rich text content abstracts are achieved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118134501A",
+      "title": "Information determination method and device, equipment and storage medium",
+      "filing_date": "2023-12-26",
+      "publication_date": "2024-06-04",
+      "assignees": [
+        "珠海格力电器股份有限公司",
+        "珠海联云科技有限公司"
+      ],
+      "inventors": [
+        "李立辉,",
+        "李绍斌,",
+        "唐杰,",
+        "贾巨涛,",
+        "张鹏"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06F16/338",
+        "G06F40/151",
+        "G06N3/04",
+        "G06Q30/016"
+      ],
+      "abstract": "The invention provides an information determination method and apparatus, a device and a storage medium. The method comprises the steps of obtaining fault description information provided by a user; converting the fault description information into a vector; matching the vector with a vector corresponding to fault data in a pre-established fault database to obtain a matching result; and under the condition that the existence of the fault data is determined based on the matching result, inputting the fault data and the fault description information of the user into a large language model, and outputting a fault troubleshooting result or a fault processing method, so that the fault can be positioned or the fault processing method can be output according to the description of the user, and the after-sales problem can be reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118132696A",
+      "title": "Replay message generation method and device, electronic equipment and storage medium",
+      "filing_date": "2024-01-03",
+      "publication_date": "2024-06-04",
+      "assignees": [
+        "北京达佳互联信息技术有限公司"
+      ],
+      "inventors": [
+        "刘鹏丽,",
+        "万峻辰,",
+        "付嘉懿,",
+        "陈政宗,",
+        "林磊"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/90344",
+        "G06N3/04"
+      ],
+      "abstract": "The invention provides a reply information generation method and device, electronic equipment and a storage medium, and belongs to the technical field of computers. The method comprises the steps of obtaining dialogue information; obtaining n character sequences of the last round; inputting the dialogue information and each character sequence into a large language model to obtain a plurality of alternative character sequences of the current round and probabilities of the alternative character sequences; inputting the dialogue information and each alternative character sequence into a reward model to obtain a reward value of each alternative character sequence; screening n character sequences of the current round based on the probability and the reward value of the plurality of alternative character sequences of the current round; and under the condition that the n character sequences of the mth round are obtained at present, and all the n character sequences of the mth round contain stop characters, or m reaches a round threshold value, determining the character sequence with the maximum probability or the maximum accuracy in the n character sequences of the mth round as reply information of the dialogue information. The accuracy of reply information is ensured.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118132693A",
+      "title": "Explanation method based on large language model",
+      "filing_date": "2023-12-26",
+      "publication_date": "2024-06-04",
+      "assignees": [
+        "郑州丰嘉科技股份有限公司"
+      ],
+      "inventors": [
+        "郭军刚,",
+        "袁德龙,",
+        "王宁"
+      ],
+      "cpc_codes": [
+        "F16M11/08",
+        "F16M11/10",
+        "F16M11/18",
+        "F16M11/42",
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F16/335",
+        "G06F16/338",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a method for explaining based on a large language model, which comprises the following steps of: determining the interest degree of tourists in a project based on tourist browsing information; determining explanation content of the project based on the interest degree; and based on the explanation content, voice guide and visual explanation are carried out on the tourists. A tourist browses information through the handheld terminal, the handheld terminal sends the information browsed by the tourist to the background terminal, and the background terminal establishes a touring information base through big data acquisition, analyzes the information browsed by the tourist, reasonably recommends and plans touring items for the tourist, and guides the tourist through voice through the handheld terminal. Visual explanation is carried out on tourists through the explanation terminal, the handheld terminal comprises a touch screen, a first voice module, a questioning module, a positioning module and a first receiving and transmitting module, and the background terminal comprises an information storage module, a large language model module, a query module and a second receiving and transmitting module. The explanation terminal comprises a display screen, a second voice module, a control module and a third transceiver module.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118132701A",
+      "title": "User input information optimization method and device, electronic equipment and storage medium",
+      "filing_date": "2024-01-30",
+      "publication_date": "2024-06-04",
+      "assignees": [
+        "北京百川智能科技有限公司"
+      ],
+      "inventors": [
+        "牛琳琳"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F16/353",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention provides a user input information optimization method and device, electronic equipment and a storage medium, and the method is applied to a man-machine conversation application program based on a large language model, and comprises the following steps: in response to an optimization instruction of a user for user input information in an input box, generating and displaying first optimization information, the first optimization information comprises at least one piece of highlighted expansion information; and in response to modification of the expansion information in the first optimization information by the user, displaying the modified target optimization information in the input box. According to the method, the function of optimizing the user input information in the input box can be provided, the user input information is expanded and optimized on the dialogue interface, the expression integrity of the user input information is improved, the expanded information generated through optimization of the large language model can be modified on the dialogue interface, and the user experience is improved. Therefore, the modified expansion information better meets the requirements of the user, the reply information generated based on the modified target optimization information can meet the requirements of the user, and the user experience is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118114686A",
+      "title": "Large model machine translation strengthening method, system and equipment based on thinking chain and medium",
+      "filing_date": "2024-02-04",
+      "publication_date": "2024-05-31",
+      "assignees": [
+        "哈尔滨工业大学"
+      ],
+      "inventors": [
+        "杨沐昀,",
+        "卢昊,",
+        "徐冰,",
+        "曹海龙,",
+        "朱聪慧,",
+        "赵铁军"
+      ],
+      "cpc_codes": [
+        "G06F40/58",
+        "G06N3/04",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention discloses a thinking-chain-based large-model machine translation strengthening method, system and equipment and a medium, belongs to the technical field of machine translation, and solves the problems that the translation effect is poor when a large language model executes translation tasks except for training data or in low-resource and special fields, and if the model is fine-tuned to continue to adapt to requirements, the translation effect is poor. And the problems of huge computing resources and difficulty in implementation are solved. The method comprises the following steps: S1, constructing a domain knowledge base, and inputting a to-be-translated original text into the domain knowledge base to obtain domain knowledge; s2, constructing a large language model, inputting a to-be-translated original text and the domain knowledge into the large language model, and enhancing the domain knowledge to obtain enhanced domain knowledge; s3, constructing prompt according to the original text to be translated and the enhanced domain knowledge; and S4, translating the to-be-translated original text by adopting a large language model in combination with the prompt to obtain a plurality of translation results. The method is suitable for mass text translation scenes in various specific fields.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118093800A",
+      "title": "Large language model generation text detection method combining feature engineering and neural network",
+      "filing_date": "2023-11-03",
+      "publication_date": "2024-05-28",
+      "assignees": [
+        "杭州电子科技大学"
+      ],
+      "inventors": [
+        "吴震东,",
+        "项慧"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3346",
+        "G06F16/335",
+        "G06F40/279",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention relates to a large language model generation text detection method combining feature engineering and a neural network. According to the method, multiple statistical features designed in the feature engineering process are comprehensively considered through deep neural network model ensemble learning, the stable and deep relation among the multiple statistical features is better expressed, and then the text style is measured through the relation to achieve detection of the text generated by the large language model. The text style measured by using the relationship has stable difference between the text generated by the large language model and the text compiled by human, so that the text generated by the large language model can be efficiently and stably detected under the condition that the text has enough length and is not attacked. Meanwhile, the method has good generalization ability, migration can be carried out on different data sets, the text generated by the black box large language model is detected, the stability and robustness of detection are improved, and controllability and interpretability are achieved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN118069798A",
+      "title": "Information interaction method and device, electronic equipment and storage medium",
+      "filing_date": "2024-02-07",
+      "publication_date": "2024-05-24",
+      "assignees": [
+        "麒麟合盛网络技术股份有限公司"
+      ],
+      "inventors": [
+        "李涛,",
+        "张旭"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/90344",
+        "G06N3/04"
+      ],
+      "abstract": "The embodiment of the invention provides an information interaction method and device, electronic equipment and a storage medium, and the method comprises the steps: determining a first prompt word set based on the multi-dimensional attribute information of a target virtual interaction image; generating first input data based on the user question statement of the target user and the first prompt word set; inputting the first input data into a preset large language model for question and answer recognition to obtain an intelligent reply statement of the user question statement; outputting an intelligent reply statement on the visual interaction interface through the target virtual interaction image; therefore, the intelligent reply statement is obtained by inputting the multi-dimensional attribute information of the target virtual interaction image as the cue word into the preset large language model, and the intelligent reply statement is displayed to the target user through the target virtual interaction image, so that the intelligent reply statement can be more consistent with the target virtual interaction image, and the user experience is improved. Therefore, the emotional interaction effect of the target virtual interaction image is improved, and the interaction experience of the target user is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117951272A",
+      "title": "Document generation method and system based on large language model and medium",
+      "filing_date": "2024-01-19",
+      "publication_date": "2024-04-30",
+      "assignees": [
+        "巨翊科技 上海 有限公司"
+      ],
+      "inventors": [
+        "潘建,",
+        "吴思浩,",
+        "郭阳,",
+        "何荣德,",
+        "宋莉"
+      ],
+      "cpc_codes": [
+        "G06F16/316",
+        "G06F16/3329",
+        "G06F16/334",
+        "G06F16/36",
+        "G06F40/186",
+        "G06F40/205",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a document generation method and system based on a large language model and a medium, and the method is characterized in that the method comprises the steps: obtaining document input, analyzing the document input, extracting a first problem and first knowledge, and obtaining first document data; querying an index in a knowledge base according to the first document data to obtain a plurality of pieces of to-be-processed information; wherein the knowledge base is an information resource base, and the knowledge base comprises historical document knowledge and technical document knowledge; questioning a big language model according to the plurality of pieces of to-be-processed information to obtain a first response; and according to the first document data, the plurality of pieces of to-be-processed information and the first response, generating a first document to improve document generation efficiency.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117909744A",
+      "title": "Method and system for training human activity recognition model",
+      "filing_date": "2024-02-26",
+      "publication_date": "2024-04-19",
+      "assignees": [
+        "中国科学院计算技术研究所"
+      ],
+      "inventors": [
+        "陈益强,",
+        "高佳圆,",
+        "张迎伟"
+      ],
+      "cpc_codes": [
+        "G06F18/214",
+        "G06F18/23213",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N3/088"
+      ],
+      "abstract": "The invention provides a method and system for training a human activity recognition model, and the method comprises the steps: obtaining a data set which comprises a plurality of sensor data samples, and carrying out the clustering selection of an original unlabeled data set through a clustering algorithm for obtaining the plurality of sensor data samples; obtaining a text prompt of each sensor data sample, generating a label indicating an activity category to which the corresponding sensor data sample belongs by utilizing a large language model according to the text prompt, and labeling the label on the corresponding sensor data sample to obtain a training set; and performing class equalization on the training set according to a class equalization algorithm, and training a human activity identification model by using the training set after class equalization.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117909447A",
+      "title": "Intelligent auditing method based on large language model for hospital auditing scene",
+      "filing_date": "2024-01-23",
+      "publication_date": "2024-04-19",
+      "assignees": [
+        "南京审计大学"
+      ],
+      "inventors": [
+        "伍之昂,",
+        "汤炳鑫,",
+        "庄家杰"
+      ],
+      "cpc_codes": [
+        "G06F16/284",
+        "G06F16/3344",
+        "G06N3/04",
+        "G06Q50/26"
+      ],
+      "abstract": "The invention discloses an intelligent auditing method based on a large language model for a hospital auditing scene. According to the method, questions of users can be understood, the questions are converted into text calculation tasks, interactive calculation is carried out on the text calculation tasks and private diagnosis and treatment record data of hospitals, and finally answers in multi-mode forms such as texts, pictures and tables are formed. The method specifically comprises the steps of realizing intention recognition of a large model on a complex task based on few-sample learning; constructing representation and association relationships between the vectors and the data stored in the relational database; constructing a feedback mechanism and an adaptive module to optimize characterization; matching of audit questions and answers is completed based on similarity calculation; and calling the large language model to form formatted output, and displaying a result in a chart. According to the method, the interaction problem between the large language model and the sensitive audit data is solved, the leakage risk of the sensitive data is avoided, and meanwhile, the intelligent degree of complex audit scenes (such as hospital audit) is improved by utilizing the language understanding ability of the large language model.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117892139A",
+      "title": "Large language model training and using method based on interlayer comparison and related device",
+      "filing_date": "2024-03-14",
+      "publication_date": "2024-04-16",
+      "assignees": [
+        "中国医学科学院医学信息研究所"
+      ],
+      "inventors": [
+        "刘辉,",
+        "刘宇炀,",
+        "李晓瑛"
+      ],
+      "cpc_codes": [
+        "G06F18/214",
+        "G06F18/2411",
+        "G06F18/2415",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a large language model training and using method based on interlayer comparison and a related device, and is applied to the field of artificial intelligence. The large language model comprises N layers of network models and decoding strategy modules respectively connected with the output ends of the N layers of network models. And obtaining first probability distributions respectively output by the N layers of network models through a decoding strategy module. The output error rate of the low-level network model is high, and the output accuracy of the high-level network model is high. And if the first probability distribution difference between the network models of the Qth layer and the Nth layer is maximum, the accuracy of the output of the network model of the Nth layer is relatively high, the error rate of the output of the network model of the Qth layer is relatively high, and the first target token is determined by utilizing the difference between the outputs of the network models of the Nth layer and the Qth layer. The illusion cognition of the low-level network model is reduced through the output of the large language model, the factual answer of the high-level network model is increased, and the accuracy is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117873559A",
+      "title": "Code abstract generation method based on large language model and static analysis tool",
+      "filing_date": "2024-01-10",
+      "publication_date": "2024-04-12",
+      "assignees": [
+        "图灵人工智能研究院 南京 有限公司"
+      ],
+      "inventors": [
+        "刘浛,",
+        "李强,",
+        "龙利民,",
+        "胡勇超"
+      ],
+      "cpc_codes": [
+        "G06F8/73",
+        "G06F8/75",
+        "G06N3/04"
+      ],
+      "abstract": "The invention discloses a code abstract generation method based on combination of a large language model and static analysis, which comprises the following specific implementation steps of: performing lexical and grammatical analysis on an input source code by using a lexical and grammatical analyzer to generate an abstract syntax tree of the source code; generating a control flow diagram corresponding to the source code for each function, method or code block; generating some additional data flow related information for nodes of each control flow; a third step of generating a structured pseudo code block for each control flow graph generated in the third step; traversing the control flow diagram generated in the third step by adopting a depth-first mode and combining the pseudo code description generated in the fourth step; and merging and summarizing all the sequential code block abstracts to generate an abstract of a complete code. The method is used for solving the problems of illusion of a plurality of models, low complication ability of complex code logic and arithmetic expressions, limited supported programming language and limited input Token, and the accuracy of code abstract generation is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117831528A",
+      "title": "Audio and video editing method, system and device and storage medium",
+      "filing_date": "2023-12-28",
+      "publication_date": "2024-04-05",
+      "assignees": [
+        "上海哔哩哔哩科技有限公司"
+      ],
+      "inventors": [
+        "胡乾旭"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06N3/04",
+        "G06N3/08",
+        "G10L15/18",
+        "G10L15/22",
+        "G10L2015/223"
+      ],
+      "abstract": "The invention discloses an audio and video editing method. The method comprises the following steps: acquiring an audio and video editing demand of a user; according to the editing demand, outputting a corresponding editing instruction through a pre-trained generative large language model; and distributing the editing instruction to a corresponding business track for processing to obtain an editing result. The invention further discloses an audio and video editing system, an electronic device and a computer readable storage medium. Therefore, the operable editing instruction can be automatically generated according to the editing requirement of the user, so that the user can perform audio and video editing operation more conveniently and quickly, and the operation threshold is reduced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117648397A",
+      "title": "Method, system and equipment for extracting chapter event and storage medium",
+      "filing_date": "2023-11-07",
+      "publication_date": "2024-03-05",
+      "assignees": [
+        "中译语通科技股份有限公司"
+      ],
+      "inventors": [
+        "彭旋,",
+        "陈自岩,",
+        "郭琛"
+      ],
+      "cpc_codes": [
+        "G06F16/31",
+        "G06F16/345",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention provides a chapter event extraction method, a chapter event extraction system, chapter event extraction equipment and a storage medium. The chapter event extraction method comprises the following steps: selecting news material samples from open source news and a preset news database and cleaning the news material samples; respectively designing a theoretical general argument instruction template and a theoretical fine argument instruction template, and inputting the news material sample into ChatGPT to obtain an actual general argument instruction and an actual fine argument instruction; acquiring a chapter instruction set; based on the chapter instruction set, in combination with the trained LoRA neural network, performing instruction fine tuning on the open source large language model to obtain a target large language model; and debugging an output instruction corresponding to the target large language model, and inputting the chapter to be tested into the debugged target large language model to obtain an extraction event. The chapter event large language model constructed by the method effectively optimizes the problems of poor induction and summarization capability, excessive redundant events, poor generalization capability, poor field adaptability, low overall accuracy caused by multi-step errors and the like.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117633530A",
+      "title": "GPU high-performance fine tuning training method and system based on large language model",
+      "filing_date": "2023-11-24",
+      "publication_date": "2024-03-01",
+      "assignees": [
+        "江苏瑞中数据股份有限公司"
+      ],
+      "inventors": [
+        "李雪中,",
+        "张锦辉,",
+        "王鹏,",
+        "王想,",
+        "赵裕啸,",
+        "汪苏杰,",
+        "赵宇轩,",
+        "胡健,",
+        "王妤琼"
+      ],
+      "cpc_codes": [
+        "G06F18/214",
+        "G06F18/253",
+        "G06F40/20",
+        "G06N3/04",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention discloses a GPU high-performance fine tuning training method and system based on a large language model, and the method comprises the following steps: S1, obtaining a large language model and initial training data, the large language model comprising a plurality of working nodes and a plurality of parameter matrixes, the large language model allocates the corresponding parameter matrix to each working node; s2, dividing training of the large language model into a model reasoning stage and a gradient communication stage; s3, in the model reasoning stage, dividing the parameter matrix into low-dimensional sub-matrixes based on a low-rank decomposition strategy, and obtaining a gradient matrix; s4, in the gradient communication stage, compressing the gradient matrix based on dual compression, and replacing and updating the parameter matrix; and S5, training in the corresponding working node based on the replaced and updated parameter matrix. The GPU high-performance fine tuning training method and system based on the large language model have the advantages of being high in calculation speed and small in occupied memory.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117520507A",
+      "title": "Automatic optimization method and device for cue word, equipment and storage medium",
+      "filing_date": "2023-11-17",
+      "publication_date": "2024-02-06",
+      "assignees": [
+        "北京百度网讯科技有限公司"
+      ],
+      "inventors": [
+        "尚方信,",
+        "张若冲,",
+        "杨叶辉,",
+        "代小亚,",
+        "黄海峰"
+      ],
+      "cpc_codes": [
+        "G06F16/332",
+        "G06F16/3332",
+        "G06F16/3344",
+        "G06N3/04",
+        "G06N3/08"
+      ],
+      "abstract": "The invention provides an automatic optimization method and device for cue words, equipment and a storage medium, and relates to the technical field of artificial intelligence such as deep learning, natural language processing, generative models and large language models. The method comprises the steps of obtaining an initial processing result of initial iteration data based on a private large language model; taking the initial iteration data and the initial processing result as target iteration data and a target processing result, and executing an iteration step: filling the meta cue word based on the target iteration data and the target processing result, and inputting the filled meta cue word into a public large language model to obtain an optimized cue word; evaluating the optimized cue word based on a private large language model to obtain a current processing result; if the current processing result does not meet the preset condition, taking the optimized prompt word and the current processing result as target iteration data and a target processing result, and carrying out next round of iteration; and the current processing result meets the preset condition. According to the method, the privacy of the task data is protected.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117349414A",
+      "title": "Question and answer method, system and equipment based on large language model and storage medium",
+      "filing_date": "2023-09-20",
+      "publication_date": "2024-01-05",
+      "assignees": [
+        "安徽玩虎信息技术有限公司"
+      ],
+      "inventors": [
+        "欧甚祥,",
+        "张胜,",
+        "彭佳铭,",
+        "陶学诚"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/334",
+        "G06F16/35",
+        "G06F40/186",
+        "G06F40/30",
+        "G06N3/04"
+      ],
+      "abstract": "The embodiment of the invention discloses a question and answer method, system and device based on a large language model and a storage medium. Received question information is subjected to vector numeralization processing to obtain a corresponding numerical value vector, and retrieval is performed in a vector database according to the numerical value vector to obtain associated knowledge content. The knowledge content comprises similar questions and similar replies associated with the question information, generating to-be-identified information based on the question information, the knowledge content and a preset prompt template, inputting the to-be-identified information into a trained large language model, generating reply content corresponding to the question information, and sending the reply content to the question information. The reply efficiency and the answer accuracy of the customer service system are improved, and the consultation experience of the user is also improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117332791A",
+      "title": "Large language model training method and device, equipment and storage medium",
+      "filing_date": "2023-11-30",
+      "publication_date": "2024-01-02",
+      "assignees": [
+        "税友软件集团股份有限公司"
+      ],
+      "inventors": [
+        "丁乐,",
+        "王伟,",
+        "刘子星,",
+        "徐煌,",
+        "施建生"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/3344",
+        "G06F18/214",
+        "G06F40/35",
+        "G06N3/04",
+        "G06N3/08",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention discloses a large language model training method and device, equipment and a storage medium, and relates to the field of large language models.The method comprises the steps that initial corpus data is obtained and subjected to data cleaning to obtain target corpus data, and a first training data set is created; embedding the P-Tuning v2 module into an adapter module of the pre-training language large model, and training the adapter module based on the first training data set; constructing a second training data set based on the first training data set, and embedding a preset gating module in the base large model; and training the preset gating module based on the second training data set, and stopping training after the pre-training language large model converges. A P-Tuning v2 module is embedded into an adapter module of a pre-training language large model, a pre-training base model is transformed based on a front gating module, a training process is changed into a two-stage type, adapter parameters are activated through model dynamic control, and the purpose that an output result is more stable and generalized is achieved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117271737A",
+      "title": "Question model training method, question text processing method and related equipment",
+      "filing_date": "2023-09-27",
+      "publication_date": "2023-12-22",
+      "assignees": [
+        "长城汽车股份有限公司"
+      ],
+      "inventors": [
+        "隋浩然,",
+        "栗羽峰,",
+        "梁田峰,",
+        "张雅杰"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F16/367",
+        "G06N3/04",
+        "G06N3/0985"
+      ],
+      "abstract": "The invention provides a question model training method, a question text processing method and related equipment.The question model training method comprises the steps that an initial question model and training sample data are obtained, the initial question model comprises a large language model and prefix parameters arranged outside the large language model, and the training sample data are stored in the initial question model; the prefix parameters are in one-to-one correspondence with network layers in the large language model, and the prefix parameters are used for adjusting parameters of the corresponding network layers in the large language model; according to the training sample data, prefix parameters in the initial questioning model are trained, a target questioning model is obtained, and the target questioning model comprises the trained prefix parameters and a large language model; based on the scheme, the question answering accuracy of the question model can be improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117131204A",
+      "title": "Method and device for reasoning collaborative knowledge graph of large language model",
+      "filing_date": "2023-08-28",
+      "publication_date": "2023-11-28",
+      "assignees": [
+        "深圳智现未来工业软件有限公司"
+      ],
+      "inventors": [
+        "易丛文,",
+        "林翔,",
+        "夏敏,",
+        "管健"
+      ],
+      "cpc_codes": [
+        "G06F16/367",
+        "G06F40/126",
+        "G06F40/295",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N5/04",
+        "Y02D10/00"
+      ],
+      "abstract": "The embodiment of the invention relates to a reasoning method and device for a big language model collaborative knowledge graph, and the method comprises the steps: carrying out the semantic information extension of a first subject and a first object in any first triple in a first knowledge graph, and obtaining a first extension triple containing a first extension subject and a first extension object; inputting the first extended triad into a first large language model for coding to obtain a corresponding first text representation triad; inputting the first data set containing the plurality of text representation triads into a knowledge graph embedding model for embedding processing to obtain a second data set containing a plurality of embedded representation triads; the mapping knowledge domain embedding model enables embedding representation in a triple to meet a preset relation; and reasoning a to-be-reasoned triple based on the second data set, wherein the to-be-reasoned triple comprises a to-be-reasoned subject or a to-be-reasoned object.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117076661A",
+      "title": "Standards planning intention recognition method for pre-training large language model tuning",
+      "filing_date": "2023-08-17",
+      "publication_date": "2023-11-17",
+      "assignees": [
+        "天津大学"
+      ],
+      "inventors": [
+        "梁鸿翔,",
+        "王文俊,",
+        "戴维迪,",
+        "王博,",
+        "陈雪"
+      ],
+      "cpc_codes": [
+        "G06F16/3344",
+        "G06F16/345",
+        "G06F16/36",
+        "G06N3/04",
+        "G06N3/08",
+        "G06Q50/18"
+      ],
+      "abstract": "The invention discloses a pre-training large language model tuning-oriented legislation planning intention recognition method, which comprises the following steps of: obtaining legislation planning opinion text information, and obtaining a legislation planning opinion knowledge ontology; planning a plan opinion knowledge ontology through a traversal legislation to generate a pre-training large language model tuning instruction generation function in a natural language form; and calling a big language model tuning prompt instruction generation function (S, C, T) to generate a legislation intention recognition prompt instruction in a natural language form, thereby realizing tuning recognition and abstract generation of the legislation intention. Compared with the prior art, the method has the advantages that tuning identification of the legislation intention is realized by generating tuning instructions in a natural language form in batches, and a more convenient and efficient information extraction method and a small sample training method are combined in the process for improvement.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN117032545A",
+      "title": "Large language model acceleration method and device",
+      "filing_date": "2023-08-08",
+      "publication_date": "2023-11-10",
+      "assignees": [
+        "上海脸谱心智智能科技有限公司"
+      ],
+      "inventors": [
+        "陆弘远"
+      ],
+      "cpc_codes": [
+        "G06F3/0487",
+        "G06N3/04",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention relates to a large language model acceleration method and device, and the method comprises the steps: receiving input information and compression information of a user; inputting the input information and the compressed information into a large language model to obtain reply information corresponding to the input information; the large language model comprises a triple generative adversarial compression network, and the triple generative adversarial compression network comprises a first generator part used for compressing the input information according to the compression information to obtain compressed input information; the second generator part is used for carrying out restoration processing on the compressed input information to obtain restored input information, and the meaning expression of the restored input information is consistent with the meaning expression of the input information; and the third generator part is used for processing the restored input information, solving a natural language task and obtaining reply information corresponding to the input information. According to the method, the performance and the use cost of the large language model are balanced.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN116976306A",
+      "title": "Multi-model cooperation method based on large-scale language model",
+      "filing_date": "2023-08-01",
+      "publication_date": "2023-10-31",
+      "assignees": [
+        "珠海市卓轩科技有限公司"
+      ],
+      "inventors": [
+        "李翔"
+      ],
+      "cpc_codes": [
+        "G06F40/20",
+        "G06F40/30",
+        "G06N3/04",
+        "G06N5/04"
+      ],
+      "abstract": "The invention belongs to the technical field of artificial intelligence, and particularly relates to a multi-model cooperation method based on a large-scale language model, which comprises the steps of model preparation, task understanding and disassembling, model matching, subtask execution, task feedback iterative execution and the like. According to the method, other language models can be called to perform mapping processing on the text data, other non-language models can be automatically called according to tasks, the text data and the tasks can be processed, image and voice data and tasks can also be processed, a large language model and other models can cooperate together, and the efficiency is improved. Specific complex tasks are automatically completed, the problem which cannot be solved by a current large language model is solved, and the task solving efficiency is improved.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN116912734A",
+      "title": "Video abstract data set construction method and device, medium and electronic equipment",
+      "filing_date": "2023-06-30",
+      "publication_date": "2023-10-20",
+      "assignees": [
+        "北京有竹居网络技术有限公司"
+      ],
+      "inventors": [
+        "杜正印,",
+        "侯林凯,",
+        "袁泽寰"
+      ],
+      "cpc_codes": [
+        "G06F40/186",
+        "G06N3/04",
+        "G06N3/08",
+        "G06V10/774",
+        "G06V20/46",
+        "G06V20/62"
+      ],
+      "abstract": "The invention relates to a video abstract data set construction method and device, a medium and electronic equipment. The method comprises the following steps: acquiring video information of a target video and a preset cue word template; according to the video information and the cue word template, cue words are generated, and the cue words are used for guiding an output result of a pre-trained large language model; the cue word is input into the large language model, an output result for answering the cue word is generated, and the output result is an abstract of the target video; and according to the output results corresponding to the plurality of target videos, constructing a video abstract data set, thereby rapidly and accurately constructing a large-scale video abstract data set.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN116662508A",
+      "title": "Digital assistant service method and system based on personalized big language model",
+      "filing_date": "2023-06-09",
+      "publication_date": "2023-08-29",
+      "assignees": [
+        "北京智慧火种科技有限公司"
+      ],
+      "inventors": [
+        "朱太和,",
+        "晏士康"
+      ],
+      "cpc_codes": [
+        "G06F16/3329",
+        "G06F21/602",
+        "G06F21/6245",
+        "G06F21/64",
+        "G06F40/20",
+        "G06N3/04",
+        "G06N3/082",
+        "G06N3/096",
+        "G06Q30/015",
+        "G06Q30/0203",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention provides a digital assistant service method and system. The method comprises the following steps: obtaining an initial general large model; modifying the initial general large model; performing fine tuning on the modified general large model to obtain a fine-tuned general large model; performing cloud-edge joint training on the fine-tuned universal large model by using private data to obtain a personalized model; deploying the fine-tuned universal large model at the cloud, and deploying the personalized model locally; and receiving a service request of a user, and performing digital service processing on the service request by using the deployed general large model and the personalized model. According to the method, a proprietary part and a personalized part which have relatively high requirements on the security of private data in a large language model are operated locally, and a general part is operated in the cloud, so that non-professional users do not need to ask experts or spend a lot of expenses to establish a local training environment, and the threshold of establishing the local training environment is reduced; and meanwhile, the privacy and the security of the private data are also ensured.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "CN116451769A",
+      "title": "Language model quantification method and electronic equipment",
+      "filing_date": "2023-04-13",
+      "publication_date": "2023-07-18",
+      "assignees": [
+        "上海交通大学"
+      ],
+      "inventors": [
+        "冷静文,",
+        "郭聪,",
+        "唐嘉铭,",
+        "过敏意"
+      ],
+      "cpc_codes": [
+        "G06N3/04",
+        "G06N3/063",
+        "G06N3/082",
+        "Y02D10/00"
+      ],
+      "abstract": "The invention provides a quantification method of a language model and electronic equipment. The method comprises the following steps: determining a quantified scale factor; identifying a normal value and an abnormal value based on a neural network parameter and the scale factor; matching every two adjacent positions in the tensor of the neural network model into a pair, pruning the other value in the pair when an abnormal value occurs in the pair, and configuring an abnormal value identifier for the pair; and quantifying the pairs with abnormal values. According to the method, the large language model can be quickly quantified, and the accuracy and performance of the model are ensured while the reasoning speed of the large language model is increased and the overhead required by operation is reduced.",
+      "citation_count": null
+    }
+  ],
+  "total_count": 61,
+  "fetched_count": 61
+}

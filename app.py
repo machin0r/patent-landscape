@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import streamlit as st
 
@@ -5,10 +6,18 @@ from src.api.models import SearchQuery
 from src.clustering.cpc import CPC_SECTIONS, truncate_to_group
 from src.clustering.matrix import assignee_summary
 from src.pipeline.fetch import fetch_patents_sync, patents_to_dataframe
+from src.presets import PRESETS, load_preset_result
 from src.viz.bubbles import assignee_bubble_chart
 from src.viz.timeline import filing_timeline
 from src.viz.tree import technology_tree
 from src.viz.whitespace import whitespace_map
+
+try:
+    from src.api.epo_client import EPOSettings
+    EPOSettings()          # raises ValidationError if keys are missing
+    HAS_CREDENTIALS = True
+except Exception:
+    HAS_CREDENTIALS = False
 
 st.set_page_config(page_title="Patent Landscape Visualiser", layout="wide")
 st.title("Patent Landscape Visualiser")
@@ -17,19 +26,24 @@ st.title("Patent Landscape Visualiser")
 # Sidebar — query input
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.header("Search Parameters")
-    query = st.text_input("Technology keyword", value="binder jetting")
-    cpc_code = st.text_input("CPC code filter (optional)", placeholder="e.g. B29C")
-    col1, col2 = st.columns(2)
-    with col1:
-        date_from = st.date_input("From", value=pd.Timestamp("2010-01-01"))
-    with col2:
-        date_to = st.date_input("To", value=pd.Timestamp("2025-12-31"))
-    max_results = st.slider("Max patents", 50, 500, 100, step=50)
-    run_search = st.button("Search", type="primary", use_container_width=True)
+    if HAS_CREDENTIALS:
+        st.header("Search Parameters")
+        query = st.text_input("Technology keyword", value="binder jetting")
+        cpc_code = st.text_input("CPC code filter (optional)", placeholder="e.g. B29C")
+        col1, col2 = st.columns(2)
+        with col1:
+            date_from = st.date_input("From", value=pd.Timestamp("2010-01-01"))
+        with col2:
+            date_to = st.date_input("To", value=pd.Timestamp("2025-12-31"))
+        max_results = st.slider("Max patents", 50, 500, 100, step=50)
+        run_search = st.button("Search", type="primary", use_container_width=True)
 
-    st.divider()
-    st.caption("Results are cached for 7 days. Clear the `cache/` folder to force a fresh fetch.")
+        st.divider()
+        st.caption("Results are cached for 7 days. Clear the `cache/` folder to force a fresh fetch.")
+    else:
+        st.header("Patent Landscapes")
+        st.caption("Select a pre-computed landscape to explore. Add EPO credentials to unlock live search.")
+        selected_preset = st.selectbox("Select a patent landscape", list(PRESETS.keys()))
 
 # ---------------------------------------------------------------------------
 # Session state — persist results across tab switches
@@ -40,45 +54,61 @@ if "selected_groups" not in st.session_state:
     st.session_state.selected_groups = []
 if "selected_countries" not in st.session_state:
     st.session_state.selected_countries = []
+if "last_preset" not in st.session_state:
+    st.session_state.last_preset = None
 
 # ---------------------------------------------------------------------------
-# Run search
+# Run search / load preset
 # ---------------------------------------------------------------------------
-if run_search:
-    if not query.strip():
-        st.sidebar.error("Please enter a keyword.")
-    else:
-        search_query = SearchQuery(
-            query=query.strip(),
-            cpc_code=cpc_code.strip() or None,
-            date_from=str(date_from),
-            date_to=str(date_to),
-            max_results=max_results,
-        )
-        try:
-            with st.spinner(f"Fetching patents for '{query}'…"):
-                result = fetch_patents_sync(search_query)
-            st.session_state.result = result
-            # Reset filters on new search
-            all_groups = sorted({
-                truncate_to_group(c)
-                for p in result.patents
-                for c in p.cpc_codes
-            })
-            st.session_state.selected_groups = all_groups
-            st.session_state.selected_countries = sorted({
-                p.patent_id[:2] for p in result.patents if p.patent_id
-            })
-        except Exception as exc:
-            msg = str(exc)
-            if "401" in msg or "credentials" in msg.lower():
-                st.error("Authentication failed — check your EPO credentials in `.env`.")
-            elif "403" in msg:
-                st.error("EPO rate limit hit. Wait a minute and try again.")
-            elif "404" in msg:
-                st.warning("No results found. Try broader keywords or a wider date range.")
-            else:
-                st.error(f"Unexpected error: {exc}")
+if HAS_CREDENTIALS:
+    if run_search:
+        if not query.strip():
+            st.sidebar.error("Please enter a keyword.")
+        else:
+            search_query = SearchQuery(
+                query=query.strip(),
+                cpc_code=cpc_code.strip() or None,
+                date_from=str(date_from),
+                date_to=str(date_to),
+                max_results=max_results,
+            )
+            try:
+                with st.spinner(f"Fetching patents for '{query}'…"):
+                    result = fetch_patents_sync(search_query)
+                st.session_state.result = result
+                # Reset filters on new search
+                all_groups = sorted({
+                    truncate_to_group(c)
+                    for p in result.patents
+                    for c in p.cpc_codes
+                })
+                st.session_state.selected_groups = all_groups
+                st.session_state.selected_countries = sorted({
+                    p.patent_id[:2] for p in result.patents if p.patent_id
+                })
+            except Exception as exc:
+                msg = str(exc)
+                if "401" in msg or "credentials" in msg.lower():
+                    st.error("Authentication failed — check your EPO credentials in `.env`.")
+                elif "403" in msg:
+                    st.error("EPO rate limit hit. Wait a minute and try again.")
+                elif "404" in msg:
+                    st.warning("No results found. Try broader keywords or a wider date range.")
+                else:
+                    st.error(f"Unexpected error: {exc}")
+else:
+    if st.session_state.last_preset != selected_preset:
+        st.session_state.last_preset = selected_preset
+        result = load_preset_result(selected_preset)
+        st.session_state.result = result
+        st.session_state.selected_groups = sorted({
+            truncate_to_group(c)
+            for p in result.patents
+            for c in p.cpc_codes
+        })
+        st.session_state.selected_countries = sorted({
+            p.patent_id[:2] for p in result.patents if p.patent_id
+        })
 
 # ---------------------------------------------------------------------------
 # Display results

@@ -35,7 +35,9 @@ with st.sidebar:
             date_from = st.date_input("From", value=pd.Timestamp("2010-01-01"))
         with col2:
             date_to = st.date_input("To", value=pd.Timestamp("2025-12-31"))
-        max_results = st.slider("Max patents", 50, 500, 100, step=50)
+        max_results = st.slider("Max patents", 50, 2000, 100, step=50)
+        if max_results > 500:
+            st.warning("Fetching over 500 patents can take several minutes due to EPO API rate limits.")
         run_search = st.button("Search", type="primary", use_container_width=True)
 
         st.divider()

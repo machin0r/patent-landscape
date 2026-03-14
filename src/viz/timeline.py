@@ -17,18 +17,15 @@ def filing_timeline(df: pd.DataFrame, top_n_groups: int = 10) -> go.Figure:
         fig.update_layout(title="Patent Filing Timeline")
         return fig
 
-    # Explode: one row per (patent × cpc_group), deduped within each patent
+    # One row per patent, assigned to its primary (first) CPC group
     rows = []
     for _, row in df.iterrows():
         year = row.get("filing_year")
         if pd.isna(year):
             continue
-        seen: set[str] = set()
-        for code in (row["cpc_codes"] or []):
-            group = truncate_to_group(code)
-            if group not in seen:
-                rows.append({"filing_year": int(year), "cpc_group": group})
-                seen.add(group)
+        codes = row["cpc_codes"] or []
+        group = truncate_to_group(codes[0]) if codes else "Unclassified"
+        rows.append({"filing_year": int(year), "cpc_group": group})
 
     if not rows:
         fig = go.Figure()

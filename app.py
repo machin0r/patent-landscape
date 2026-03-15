@@ -321,10 +321,17 @@ with tab5:
             horizontal=True,
             key="scatter_color",
         )
+        # Slice embeddings/labels to match the filtered patent set
+        filtered_ids = {p.patent_id for p in cluster_filtered_patents}
+        scatter_indices = [i for i, p in enumerate(result.patents) if p.patent_id in filtered_ids]
+        scatter_patents = [result.patents[i] for i in scatter_indices]
+        scatter_embeddings_2d = semantic.embeddings_2d[scatter_indices]
+        scatter_labels = semantic.labels[scatter_indices]
+
         fig = semantic_scatter(
-            result.patents,
-            semantic.embeddings_2d,
-            semantic.labels,
+            scatter_patents,
+            scatter_embeddings_2d,
+            scatter_labels,
             semantic.cluster_labels,
             color_by=color_mode,
         )

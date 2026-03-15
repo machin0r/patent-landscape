@@ -31,10 +31,15 @@ with st.sidebar:
         query = st.text_input("Technology keyword", value="binder jetting")
         cpc_code = st.text_input("CPC code filter (optional)", placeholder="e.g. B29C")
         col1, col2 = st.columns(2)
+        today = pd.Timestamp.today().normalize()
         with col1:
-            date_from = st.date_input("From", value=pd.Timestamp("2010-01-01"))
+            date_from = st.date_input("From", value=pd.Timestamp("2010-01-01"),
+                                      min_value=pd.Timestamp("1950-01-01"),
+                                      max_value=today)
         with col2:
-            date_to = st.date_input("To", value=pd.Timestamp("2025-12-31"))
+            date_to = st.date_input("To", value=today,
+                                    min_value=pd.Timestamp("1950-01-01"),
+                                    max_value=today)
         max_results = st.slider("Max patents", 50, 2000, 100, step=50)
         if max_results > 500:
             st.warning("Fetching over 500 patents can take several minutes due to EPO API rate limits.")

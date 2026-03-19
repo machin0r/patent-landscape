@@ -205,6 +205,7 @@ export function ClusterTable() {
   const selectedClusters = usePatentStore((s) => s.selectedClusters);
   const toggleCluster = usePatentStore((s) => s.toggleCluster);
   const setShowCrossDomain = usePatentStore((s) => s.setShowCrossDomain);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
 
   const { data: clusterData, isLoading } = useQuery({
     queryKey: ["clusters"],
@@ -232,6 +233,15 @@ export function ClusterTable() {
     );
   }, [scatterData]);
 
+  const clusterIdsInCountries = useMemo(() => {
+    if (!selectedCountries.length || !scatterData) return null;
+    return new Set(
+      scatterData.points
+        .filter((p) => selectedCountries.includes(p.id.substring(0, 2)))
+        .map((p) => p.cluster_id)
+    );
+  }, [scatterData, selectedCountries]);
+
   if (!hasData) return null;
 
   if (isLoading) {
@@ -246,8 +256,12 @@ export function ClusterTable() {
     );
   }
 
+  const visibleClusters = clusterIdsInCountries
+    ? (clusterData?.clusters ?? []).filter((c) => clusterIdsInCountries.has(c.id))
+    : (clusterData?.clusters ?? []);
+
   // Sort by patent count descending, noise last
-  const sorted = [...clusterData.clusters].sort((a, b) => {
+  const sorted = [...visibleClusters].sort((a, b) => {
     if (a.id === -1) return 1;
     if (b.id === -1) return -1;
     return b.patent_count - a.patent_count;
@@ -279,7 +293,7 @@ export function ClusterTable() {
           zIndex: 2,
         }}
       >
-        <span>Clusters · {clusterData.clusters.length}</span>
+        <span>Clusters · {visibleClusters.length}</span>
         {clusterData.noise_count > 0 && (
           <span style={{ color: "var(--text-muted)", opacity: 0.6 }}>
             · {clusterData.noise_count} unclustered

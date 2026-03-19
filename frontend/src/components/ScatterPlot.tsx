@@ -28,6 +28,7 @@ export function ScatterPlot() {
   const selectedClusters = usePatentStore((s) => s.selectedClusters);
   const selectedAssignees = usePatentStore((s) => s.selectedAssignees);
   const selectedCpcGroups = usePatentStore((s) => s.selectedCpcGroups);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
   const yearRange = usePatentStore((s) => s.yearRange);
   const selectedPatentId = usePatentStore((s) => s.selectedPatentId);
   const hoveredPatentId = usePatentStore((s) => s.hoveredPatentId);
@@ -53,6 +54,7 @@ export function ScatterPlot() {
     selectedClusters.length > 0 ||
     selectedAssignees.length > 0 ||
     selectedCpcGroups.length > 0 ||
+    selectedCountries.length > 0 ||
     yearRange !== null;
 
   function pointOpacity(p: ScatterPoint, base = 1, neighbourIds?: Set<string>): number {
@@ -67,6 +69,7 @@ export function ScatterPlot() {
     if (selectedAssignees.length && !selectedAssignees.includes(p.assignee)) return 0.05;
     if (selectedCpcGroups.length && p.cpc_group && !selectedCpcGroups.includes(p.cpc_group))
       return 0.05;
+    if (selectedCountries.length && !selectedCountries.includes(p.id.substring(0, 2))) return 0.05;
     if (yearRange && p.filing_year) {
       if (p.filing_year < yearRange[0] || p.filing_year > yearRange[1]) return 0.05;
     }
@@ -279,6 +282,8 @@ export function ScatterPlot() {
               if (selectedAssignees.length && !selectedAssignees.includes(p.assignee)) return 0.05;
               if (selectedCpcGroups.length && p.cpc_group && !selectedCpcGroups.includes(p.cpc_group))
                 return 0.05;
+              if (selectedCountries.length && !selectedCountries.includes(p.id.substring(0, 2)))
+                return 0.05;
               if (yearRange && p.filing_year) {
                 if (p.filing_year < yearRange[0] || p.filing_year > yearRange[1]) return 0.05;
               }
@@ -312,6 +317,7 @@ export function ScatterPlot() {
     selectedClusters,
     selectedAssignees,
     selectedCpcGroups,
+    selectedCountries,
     yearRange,
     hoveredAssignee,
   ]);
@@ -350,12 +356,14 @@ export function ScatterPlot() {
       if (selectedAssignees.length && !selectedAssignees.includes(p.assignee)) return false;
       if (selectedCpcGroups.length && p.cpc_group && !selectedCpcGroups.includes(p.cpc_group))
         return false;
+      if (selectedCountries.length && !selectedCountries.includes(p.id.substring(0, 2)))
+        return false;
       if (yearRange && p.filing_year) {
         if (p.filing_year < yearRange[0] || p.filing_year > yearRange[1]) return false;
       }
       return true;
     }).length;
-  }, [data, hasActiveFilter, selectedClusters, selectedAssignees, selectedCpcGroups, yearRange]);
+  }, [data, hasActiveFilter, selectedClusters, selectedAssignees, selectedCpcGroups, selectedCountries, yearRange]);
 
   // ── Layout ──────────────────────────────────────────────────────────────
   const layout = useMemo(

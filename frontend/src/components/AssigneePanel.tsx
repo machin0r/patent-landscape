@@ -393,6 +393,7 @@ export function AssigneePanel() {
   const hoveredAssignee = usePatentStore((s) => s.hoveredAssignee);
   const setHoveredAssignee = usePatentStore((s) => s.setHoveredAssignee);
   const setSelectedPatent = usePatentStore((s) => s.setSelectedPatent);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
 
   const { data: assigneeData, isLoading } = useQuery({
     queryKey: ["assignees"],
@@ -422,6 +423,15 @@ export function AssigneePanel() {
     }
     return result;
   }, [scatterData]);
+
+  const filteredAssigneeNames = useMemo(() => {
+    if (!selectedCountries.length || !scatterData) return null;
+    return new Set(
+      scatterData.points
+        .filter((p) => selectedCountries.includes(p.id.substring(0, 2)))
+        .map((p) => p.assignee)
+    );
+  }, [scatterData, selectedCountries]);
 
   // Fetch full detail when exactly one assignee is selected
   const detailName = selectedAssignees.length === 1 ? selectedAssignees[0] : null;
@@ -476,6 +486,10 @@ export function AssigneePanel() {
   }
 
   // ── List view ───────────────────────────────────────────────────────────
+  const visibleAssignees = filteredAssigneeNames
+    ? (assigneeData?.assignees ?? []).filter((a) => filteredAssigneeNames.has(a.assignee))
+    : (assigneeData?.assignees ?? []);
+
   return (
     <div style={{ paddingTop: 4 }}>
       <div
@@ -488,10 +502,10 @@ export function AssigneePanel() {
           letterSpacing: "0.06em",
         }}
       >
-        Assignees · {assigneeData.assignees.length}
+        Assignees · {visibleAssignees.length}
       </div>
 
-      {assigneeData.assignees.map((a) => (
+      {visibleAssignees.map((a) => (
         <AssigneeCard
           key={a.assignee}
           assignee={a.assignee}

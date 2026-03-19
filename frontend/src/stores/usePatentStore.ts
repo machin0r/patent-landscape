@@ -11,6 +11,7 @@ interface PatentStore {
   selectedClusters: number[];       // empty = show all
   selectedAssignees: string[];      // empty = show all
   selectedCpcGroups: string[];      // empty = show all
+  selectedCountries: string[];      // empty = show all
   yearRange: [number, number] | null;
 
   // UI state
@@ -29,6 +30,8 @@ interface PatentStore {
   toggleAssignee: (name: string) => void;
   setSelectedAssignees: (names: string[]) => void;
   setSelectedCpcGroups: (groups: string[]) => void;
+  toggleCountry: (code: string) => void;
+  setSelectedCountries: (codes: string[]) => void;
   setYearRange: (range: [number, number] | null) => void;
   setHoveredPatent: (id: string | null) => void;
   setHoveredAssignee: (name: string | null) => void;
@@ -49,6 +52,7 @@ export const usePatentStore = create<PatentStore>((set) => ({
   selectedClusters: [],
   selectedAssignees: [],
   selectedCpcGroups: [],
+  selectedCountries: [],
   yearRange: null,
 
   hoveredPatentId: null,
@@ -78,6 +82,13 @@ export const usePatentStore = create<PatentStore>((set) => ({
     })),
   setSelectedAssignees: (names) => set({ selectedAssignees: names }),
   setSelectedCpcGroups: (groups) => set({ selectedCpcGroups: groups }),
+  toggleCountry: (code) =>
+    set((s) => ({
+      selectedCountries: s.selectedCountries.includes(code)
+        ? s.selectedCountries.filter((c) => c !== code)
+        : [...s.selectedCountries, code],
+    })),
+  setSelectedCountries: (codes) => set({ selectedCountries: codes }),
   setYearRange: (range) => set({ yearRange: range }),
 
   setHoveredPatent: (id) => set({ hoveredPatentId: id }),
@@ -92,6 +103,7 @@ export const usePatentStore = create<PatentStore>((set) => ({
       selectedClusters: [],
       selectedAssignees: [],
       selectedCpcGroups: [],
+      selectedCountries: [],
       yearRange: null,
     }),
   reset: () =>
@@ -102,6 +114,7 @@ export const usePatentStore = create<PatentStore>((set) => ({
       selectedClusters: [],
       selectedAssignees: [],
       selectedCpcGroups: [],
+      selectedCountries: [],
       yearRange: null,
       hoveredPatentId: null,
       hoveredAssignee: null,

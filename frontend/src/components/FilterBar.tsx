@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { usePatentStore } from "../stores/usePatentStore";
 import { api } from "../api/client";
 import { getClusterColor, groupColor, hexToRgba } from "../utils/colors";
@@ -68,6 +69,8 @@ export function FilterBar() {
   const toggleCluster = usePatentStore((s) => s.toggleCluster);
   const toggleAssignee = usePatentStore((s) => s.toggleAssignee);
   const setSelectedCpcGroups = usePatentStore((s) => s.setSelectedCpcGroups);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
+  const toggleCountry = usePatentStore((s) => s.toggleCountry);
   const setYearRange = usePatentStore((s) => s.setYearRange);
   const clearFilters = usePatentStore((s) => s.clearFilters);
 
@@ -80,6 +83,17 @@ export function FilterBar() {
     staleTime: Infinity,
   });
 
+  const { data: scatterData } = useQuery({
+    queryKey: ["scatter"],
+    queryFn: api.scatter,
+    enabled: hasData,
+    staleTime: Infinity,
+  });
+  const availableCountries = useMemo(
+    () => [...new Set(scatterData?.points.map((p) => p.id.substring(0, 2)) ?? [])].sort(),
+    [scatterData]
+  );
+
   const clusterLabelMap = new Map<number, string>(
     clusterData?.clusters.map((c) => [c.id, c.label]) ?? []
   );
@@ -88,9 +102,10 @@ export function FilterBar() {
     selectedClusters.length > 0 ||
     selectedAssignees.length > 0 ||
     selectedCpcGroups.length > 0 ||
+    selectedCountries.length > 0 ||
     yearRange !== null;
 
-  if (!hasFilters) return null;
+  if (!hasData) return null;
 
   return (
     <div
@@ -103,6 +118,36 @@ export function FilterBar() {
         flexWrap: "wrap",
       }}
     >
+      {availableCountries.length > 0 && (
+        <div style={{ display: "flex", gap: "4px", alignItems: "center", flexShrink: 0 }}>
+          <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)", marginRight: 2 }}>
+            Country
+          </span>
+          {availableCountries.map((code) => {
+            const active = selectedCountries.includes(code);
+            return (
+              <button
+                key={code}
+                onClick={() => toggleCountry(code)}
+                style={{
+                  background: active ? hexToRgba("#94a3b8", 0.18) : "none",
+                  border: `1px solid ${active ? "#94a3b8" : "rgba(148,163,184,0.25)"}`,
+                  borderRadius: "var(--radius-sm)",
+                  color: active ? "#94a3b8" : "var(--text-muted)",
+                  fontSize: "0.625rem",
+                  fontFamily: "var(--font-mono)",
+                  padding: "1px 5px",
+                  cursor: "pointer",
+                  transition: "all 0.12s",
+                }}
+              >
+                {code}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <AnimatePresence mode="popLayout">
         {selectedClusters.map((id) => (
           <Pill
@@ -141,21 +186,23 @@ export function FilterBar() {
         )}
       </AnimatePresence>
 
-      <button
-        onClick={clearFilters}
-        style={{
-          marginLeft: "auto",
-          background: "none",
-          border: "none",
-          color: "var(--text-muted)",
-          fontSize: "0.6875rem",
-          fontFamily: "var(--font-mono)",
-          cursor: "pointer",
-          padding: "2px 4px",
-        }}
-      >
-        Clear all
-      </button>
+      {hasFilters && (
+        <button
+          onClick={clearFilters}
+          style={{
+            marginLeft: "auto",
+            background: "none",
+            border: "none",
+            color: "var(--text-muted)",
+            fontSize: "0.6875rem",
+            fontFamily: "var(--font-mono)",
+            cursor: "pointer",
+            padding: "2px 4px",
+          }}
+        >
+          Clear all
+        </button>
+      )}
     </div>
   );
 }

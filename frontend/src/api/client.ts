@@ -113,4 +113,7 @@ export const api = {
   crossdomain: () => fetchJSON<{ mismatches: any[] }>("/clusters/crossdomain"),
   patents: () => fetchJSON<{ patents: any[] }>("/patents"),
   patent: (id: string) => fetchJSON<any>(`/patents/${encodeURIComponent(id)}`),
+  presets: () => fetchJSON<string[]>("/presets"),
+  loadPreset: (name: string) =>
+    fetchJSON<SearchResponse>("/presets/" + encodeURIComponent(name), { method: "POST" }),
 };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { usePatentStore } from "../stores/usePatentStore";
@@ -11,10 +11,33 @@ export function SearchPanel() {
   const [dateTo, setDateTo] = useState("2025-01-01");
   const [maxResults, setMaxResults] = useState(500);
   const [error, setError] = useState<string | null>(null);
+  const [presetNames, setPresetNames] = useState<string[]>([]);
+  const [selectedPreset, setSelectedPreset] = useState("");
 
   const { isLoading, hasData, patentCount, clusterCount, setLoading, setSearchResult, reset } =
     usePatentStore();
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    api.presets().then(setPresetNames).catch(() => {});
+  }, []);
+
+  const handleLoadPreset = async (name: string) => {
+    if (!name) return;
+    setError(null);
+    setLoading(true);
+    reset();
+    queryClient.removeQueries();
+    try {
+      const res = await api.loadPreset(name);
+      setSearchResult(res.patent_count, res.cluster_count);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load preset");
+    } finally {
+      setLoading(false);
+      setSelectedPreset("");
+    }
+  };
 
   const handleSearch = async () => {
     if (!query.trim()) return;
@@ -157,6 +180,28 @@ export function SearchPanel() {
           </>
         )}
       </button>
+
+      {/* Preset loader */}
+      {presetNames.length > 0 && (
+        <div style={{ flex: "0 0 auto" }}>
+          <select
+            value={selectedPreset}
+            onChange={(e) => handleLoadPreset(e.target.value)}
+            disabled={isLoading}
+            style={{
+              ...inputStyle,
+              width: "auto",
+              cursor: isLoading ? "not-allowed" : "pointer",
+              paddingRight: "24px",
+            }}
+          >
+            <option value="" disabled>Load Preset ▾</option>
+            {presetNames.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {/* Status: result counts or error */}
       {error ? (

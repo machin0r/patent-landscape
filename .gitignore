@@ -6,3 +6,5 @@ __pycache__/
 dist/
 *.egg-info/
 .streamlit/secrets.toml
+node_modules/
+frontend/dist/

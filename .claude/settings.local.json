@@ -13,7 +13,25 @@
       "Bash(.venv/Scripts/python.exe -m pytest tests/test_cache.py -v 2>&1)",
       "Bash(.venv/Scripts/python.exe -m pytest tests/test_epo_client.py -v 2>&1)",
       "Bash(.venv/Scripts/python.exe -m pytest tests/test_fetch.py -v 2>&1)",
-      "Bash(.venv/Scripts/python.exe -m pytest --tb=short -q 2>&1)"
+      "Bash(.venv/Scripts/python.exe -m pytest --tb=short -q 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pytest tests/test_clean.py -v 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && uv pip install -e \".[dev]\" 2>&1 | tail -5)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pip install diskcache 2>&1 | tail -3)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pytest tests/test_embed.py -v 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pytest tests/test_reduce.py -v 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pip install \"umap-learn>=0.5\" 2>&1 | tail -5)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pip install \"hdbscan>=0.8\" \"scikit-learn>=1.5\" 2>&1 | tail -5)",
+      "Bash(cd \"C:\\\\Users\\\\micha\\\\Documents\\\\Coding\\\\patent-landscape\" && python -m pytest tests/test_viz.py -v 2>&1)",
+      "Read(//c/Users/micha/Documents/Coding/patent-landscape/$LOCALAPPDATA/uv/**)",
+      "Read(//c/Users/micha/Documents/Coding/patent-landscape/$USERPROFILE/.local/share/**)",
+      "Bash(uv pip:*)",
+      "Bash(python:*)",
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }

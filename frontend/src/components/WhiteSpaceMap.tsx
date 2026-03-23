@@ -160,7 +160,7 @@ export function WhiteSpaceMap() {
       .attr("dominant-baseline", "middle")
       .attr("font-family", "IBM Plex Mono, monospace")
       .attr("pointer-events", "none")
-      .text((d) => d.id)
+      .text((d) => d.section?.slice(0, 12) ?? d.id)
       .each(function (d) {
         const r = rScale(d.count);
         const fontSize = Math.min(r * 0.55, 9);

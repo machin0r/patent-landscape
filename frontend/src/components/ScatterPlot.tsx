@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Plot from "../utils/Plot";
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useState } from "react";
 import { api } from "../api/client";
 import type { ScatterPoint } from "../api/client";
 import { usePatentStore } from "../stores/usePatentStore";
@@ -39,7 +39,9 @@ export function ScatterPlot() {
   const toggleCluster = usePatentStore((s) => s.toggleCluster);
   const toggleAssignee = usePatentStore((s) => s.toggleAssignee);
   const setSelectedCpcGroups = usePatentStore((s) => s.setSelectedCpcGroups);
-  const setShowCrossDomain = usePatentStore((s) => s.setShowCrossDomain);
+  const [hintDismissed, setHintDismissed] = useState(
+    () => localStorage.getItem("scatter-hint-dismissed") === "1"
+  );
 
   const { data, isLoading } = useQuery({
     queryKey: ["scatter"],
@@ -395,9 +397,15 @@ export function ScatterPlot() {
       const pt = event.points?.[0];
       if (!pt) return;
       const id = pt.customdata?.[0] as string;
-      if (id) setSelectedPatent(id);
+      if (id) {
+        if (!hintDismissed) {
+          localStorage.setItem("scatter-hint-dismissed", "1");
+          setHintDismissed(true);
+        }
+        setSelectedPatent(id);
+      }
     },
-    [setSelectedPatent]
+    [hintDismissed, setSelectedPatent]
   );
 
   const handleHover = useCallback(
@@ -628,30 +636,24 @@ export function ScatterPlot() {
           )}
         </div>
 
-        {/* Cross-domain shortcut */}
-        <button
-          onClick={() => setShowCrossDomain(true)}
-          title="Show cross-domain patents"
+      </div>
+
+      {/* ── Orientation hint ── */}
+      {!hintDismissed && (
+        <p
           style={{
-            marginLeft: "auto",
-            flexShrink: 0,
-            display: "flex",
-            alignItems: "center",
-            gap: 4,
-            background: "none",
-            border: "1px solid rgba(245,158,11,0.3)",
-            borderRadius: "var(--radius-sm)",
-            padding: "2px 7px",
-            cursor: "pointer",
-            color: "#f59e0b",
+            margin: 0,
+            padding: "2px 12px",
             fontSize: "0.625rem",
             fontFamily: "var(--font-mono)",
-            letterSpacing: "0.04em",
+            color: "var(--text-muted)",
+            opacity: 0.6,
+            flexShrink: 0,
           }}
         >
-          ⇌ cross-domain
-        </button>
-      </div>
+          Proximity = semantic similarity · Axes have no meaning · Click a point to read
+        </p>
+      )}
 
       {/* ── Plot ── */}
       <div style={{ flex: 1, minHeight: 0, position: "relative" }}>

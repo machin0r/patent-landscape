@@ -46,6 +46,7 @@ export function WhiteSpaceMap() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const [tooltip, setTooltip] = useState<{
     x: number;
@@ -81,10 +82,19 @@ export function WhiteSpaceMap() {
     svg.selectAll("*").remove();
 
     // Filter to top MAX_NODES nodes by count
+    const prev = positionsRef.current;
     const topNodes: SimNode[] = [...data.nodes]
       .sort((a, b) => b.count - a.count)
       .slice(0, MAX_NODES)
-      .map((n) => ({ ...n, x: dims.w / 2, y: dims.h / 2, vx: 0, vy: 0, fx: null, fy: null }));
+      .map((n) => {
+        const cached = prev.get(n.id);
+        return {
+          ...n,
+          x: cached ? cached.x : dims.w / 2 + (Math.random() - 0.5) * 40,
+          y: cached ? cached.y : dims.h / 2 + (Math.random() - 0.5) * 40,
+          vx: 0, vy: 0, fx: null, fy: null,
+        };
+      });
 
     const nodeIds = new Set(topNodes.map((n) => n.id));
 
@@ -101,6 +111,8 @@ export function WhiteSpaceMap() {
     const wScale = d3.scaleLinear().domain([1, maxWeight]).range([0.5, 3]);
 
     // ── Force simulation ────────────────────────────────────────────────
+    const extent = Math.min(dims.w, dims.h);
+
     const sim = d3
       .forceSimulation<SimNode>(topNodes)
       .force(
@@ -108,18 +120,18 @@ export function WhiteSpaceMap() {
         d3
           .forceLink<SimNode, SimLink>(links)
           .id((d) => d.id)
-          .strength(0.25)
+          .strength(0.2)
           .distance((d) => {
             const s = d.source as SimNode;
             const t = d.target as SimNode;
-            return rScale(s.count) + rScale(t.count) + 20;
+            return rScale(s.count) + rScale(t.count) + 30;
           })
       )
-      .force("charge", d3.forceManyBody<SimNode>().strength(-80))
+      .force("charge", d3.forceManyBody<SimNode>().strength(-160).distanceMax(extent * 0.35))
       .force("center", d3.forceCenter(dims.w / 2, dims.h / 2).strength(0.05))
       .force(
         "collision",
-        d3.forceCollide<SimNode>().radius((d) => rScale(d.count) + 4)
+        d3.forceCollide<SimNode>().radius((d) => rScale(d.count) + 6)
       );
 
     // ── SVG layers ──────────────────────────────────────────────────────
@@ -127,12 +139,13 @@ export function WhiteSpaceMap() {
     const nodeLayer = svg.append("g").attr("class", "nodes");
 
     // ── Links ───────────────────────────────────────────────────────────
+    const opScale = d3.scaleLinear().domain([1, maxWeight]).range([0.06, 0.25]);
     const linkEls = linkLayer
       .selectAll<SVGLineElement, SimLink>("line")
       .data(links)
       .enter()
       .append("line")
-      .attr("stroke", "rgba(255,255,255,0.12)")
+      .attr("stroke", (d) => `rgba(255,255,255,${opScale(d.weight)})`)
       .attr("stroke-width", (d) => wScale(d.weight));
 
     // ── Nodes (group: circle + label) ───────────────────────────────────
@@ -170,11 +183,21 @@ export function WhiteSpaceMap() {
           .attr("opacity", r >= 14 ? 0.9 : 0);
       });
 
+    // ── Apply current selection state (survives dims-triggered rebuilds) ─
+    const currentSelection = usePatentStore.getState().selectedCpcGroups;
+    nodeEls.each(function (d) {
+      const isSelected = currentSelection.includes(d.id);
+      d3.select(this)
+        .select("circle")
+        .attr("stroke", isSelected ? "#ffffff" : densityColor(d.density))
+        .attr("stroke-width", isSelected ? 2.5 : 1);
+    });
+
     // ── Drag ─────────────────────────────────────────────────────────────
     const dragBehavior = d3
       .drag<SVGGElement, SimNode>()
       .on("start", (event, d) => {
-        if (!event.active) sim.alphaTarget(0.3).restart();
+        if (!event.active) sim.alphaTarget(0.1).restart();
         d.fx = d.x;
         d.fy = d.y;
       })
@@ -218,11 +241,12 @@ export function WhiteSpaceMap() {
 
     // ── Tick ──────────────────────────────────────────────────────────────
     sim.on("tick", () => {
-      // Clamp nodes to SVG bounds
+      // Clamp nodes to SVG bounds and cache positions
       for (const d of topNodes) {
         const r = rScale(d.count);
         d.x = Math.max(r, Math.min(dims.w - r, d.x));
         d.y = Math.max(r, Math.min(dims.h - r, d.y));
+        positionsRef.current.set(d.id, { x: d.x, y: d.y });
       }
 
       linkEls

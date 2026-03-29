@@ -89,10 +89,20 @@ export interface WhitespaceLink {
   weight: number;
 }
 
+function epoHeaders(): Record<string, string> {
+  const key = sessionStorage.getItem("epo_key");
+  const secret = sessionStorage.getItem("epo_secret");
+  if (key && secret) {
+    return { "X-EPO-Key": key, "X-EPO-Secret": secret };
+  }
+  return {};
+}
+
 export const api = {
   search: (req: SearchRequest) =>
     fetchJSON<SearchResponse>("/search", {
       method: "POST",
+      headers: { "Content-Type": "application/json", ...epoHeaders() },
       body: JSON.stringify(req),
     }),
   scatter: () => fetchJSON<ScatterData>("/scatter"),

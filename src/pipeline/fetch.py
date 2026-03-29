@@ -9,7 +9,11 @@ from src.pipeline.parse import parse_search_results, parse_biblio_response, dedu
 logger = logging.getLogger(__name__)
 
 
-async def fetch_patents(query: SearchQuery) -> SearchResult:
+async def fetch_patents(
+    query: SearchQuery,
+    epo_consumer_key: str | None = None,
+    epo_consumer_secret: str | None = None,
+) -> SearchResult:
     """
     Main entry point. Returns SearchResult.
     1. Check cache.
@@ -34,7 +38,7 @@ async def fetch_patents(query: SearchQuery) -> SearchResult:
             fetched_count=len(patents),
         )
 
-    client = EPOClient()
+    client = EPOClient(epo_consumer_key, epo_consumer_secret)
     try:
         raw_search = await client.search(
             query=query.query,

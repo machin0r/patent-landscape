@@ -62,7 +62,8 @@ def make_client() -> EPOClient:
     client._client = httpx.AsyncClient(timeout=30.0)
     client._token = None
     client._token_expiry = 0
-    client.settings = FAKE_SETTINGS
+    client._consumer_key = FAKE_SETTINGS.epo_consumer_key
+    client._consumer_secret = FAKE_SETTINGS.epo_consumer_secret
     return client
 
 

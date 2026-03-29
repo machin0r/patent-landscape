@@ -16,8 +16,14 @@ class EPOClient:
     SEARCH_URL = "https://ops.epo.org/3.2/rest-services/published-data/search"
     BIBLIO_URL = "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb"
 
-    def __init__(self):
-        self.settings = EPOSettings()
+    def __init__(self, consumer_key: str | None = None, consumer_secret: str | None = None):
+        if consumer_key and consumer_secret:
+            self._consumer_key = consumer_key
+            self._consumer_secret = consumer_secret
+        else:
+            settings = EPOSettings()
+            self._consumer_key = settings.epo_consumer_key
+            self._consumer_secret = settings.epo_consumer_secret
         self._token: str | None = None
         self._token_expiry: float = 0
         self._client = httpx.AsyncClient(timeout=30.0)
@@ -26,7 +32,7 @@ class EPOClient:
         if self._token and time.time() < self._token_expiry:
             return self._token
         credentials = base64.b64encode(
-            f"{self.settings.epo_consumer_key}:{self.settings.epo_consumer_secret}".encode()
+            f"{self._consumer_key}:{self._consumer_secret}".encode()
         ).decode()
         response = await self._client.post(
             self.AUTH_URL,

@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { usePatentStore } from "../stores/usePatentStore";
-import { Search, Loader2 } from "lucide-react";
+import { Search, Loader2, Unplug, Plug } from "lucide-react";
+import { EpoConnectModal } from "./EpoConnectModal";
 
 export function SearchPanel() {
   const [query, setQuery] = useState("binder jetting");
@@ -13,6 +14,11 @@ export function SearchPanel() {
   const [error, setError] = useState<string | null>(null);
   const [presetNames, setPresetNames] = useState<string[]>([]);
   const [selectedPreset, setSelectedPreset] = useState("");
+  const [showEpoModal, setShowEpoModal] = useState(false);
+
+  const epoKey = usePatentStore((s) => s.epoKey);
+  const clearEpoCredentials = usePatentStore((s) => s.clearEpoCredentials);
+  const hasEpoCredentials = !!epoKey;
 
   const { isLoading, hasData, patentCount, clusterCount, setLoading, setSearchResult, reset } =
     usePatentStore();
@@ -201,6 +207,34 @@ export function SearchPanel() {
           </>
         )}
       </button>
+
+      {/* EPO connect */}
+      <button
+        onClick={() => hasEpoCredentials ? clearEpoCredentials() : setShowEpoModal(true)}
+        title={hasEpoCredentials ? "Disconnect EPO credentials" : "Connect your EPO OPS API credentials to enable search"}
+        style={{
+          flex: "0 0 auto",
+          display: "flex",
+          alignItems: "center",
+          gap: "5px",
+          padding: "0 10px",
+          height: "32px",
+          background: hasEpoCredentials ? "rgba(34,197,94,0.12)" : "var(--bg-surface)",
+          border: `1px solid ${hasEpoCredentials ? "rgba(34,197,94,0.4)" : "var(--border-default)"}`,
+          borderRadius: "var(--radius-sm)",
+          color: hasEpoCredentials ? "#22c55e" : "var(--text-muted)",
+          fontSize: "0.75rem",
+          fontFamily: "var(--font-mono)",
+          cursor: "pointer",
+          whiteSpace: "nowrap",
+          transition: "all 0.15s",
+        }}
+      >
+        {hasEpoCredentials ? <Plug size={12} /> : <Unplug size={12} />}
+        {hasEpoCredentials ? "EPO" : "Connect EPO"}
+      </button>
+
+      {showEpoModal && <EpoConnectModal onClose={() => setShowEpoModal(false)} />}
 
       {/* Preset loader */}
       {presetNames.length > 0 && (

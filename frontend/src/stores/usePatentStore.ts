@@ -14,6 +14,10 @@ interface PatentStore {
   selectedCountries: string[];      // empty = show all
   yearRange: [number, number] | null;
 
+  // EPO credentials (session-only)
+  epoKey: string | null;
+  epoSecret: string | null;
+
   // UI state
   hoveredPatentId: string | null;
   hoveredAssignee: string | null;
@@ -39,6 +43,8 @@ interface PatentStore {
   setColorMode: (mode: "cluster" | "cpc_group" | "assignee" | "year") => void;
   setTimelineMode: (mode: "cpc" | "cluster") => void;
   setShowCrossDomain: (show: boolean) => void;
+  setEpoCredentials: (key: string, secret: string) => void;
+  clearEpoCredentials: () => void;
   clearFilters: () => void;
   reset: () => void;
 }
@@ -54,6 +60,9 @@ export const usePatentStore = create<PatentStore>((set) => ({
   selectedCpcGroups: [],
   selectedCountries: [],
   yearRange: null,
+
+  epoKey: sessionStorage.getItem("epo_key"),
+  epoSecret: sessionStorage.getItem("epo_secret"),
 
   hoveredPatentId: null,
   hoveredAssignee: null,
@@ -97,6 +106,17 @@ export const usePatentStore = create<PatentStore>((set) => ({
   setColorMode: (mode) => set({ colorMode: mode }),
   setTimelineMode: (mode) => set({ timelineMode: mode }),
   setShowCrossDomain: (show) => set({ showCrossDomain: show }),
+
+  setEpoCredentials: (key, secret) => {
+    sessionStorage.setItem("epo_key", key);
+    sessionStorage.setItem("epo_secret", secret);
+    set({ epoKey: key, epoSecret: secret });
+  },
+  clearEpoCredentials: () => {
+    sessionStorage.removeItem("epo_key");
+    sessionStorage.removeItem("epo_secret");
+    set({ epoKey: null, epoSecret: null });
+  },
 
   clearFilters: () =>
     set({

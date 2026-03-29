@@ -11,15 +11,14 @@ async def get_timeline_data():
     if not state.is_loaded:
         raise HTTPException(404, "No data loaded.")
 
-    # Aggregate: year → cpc_group → count
+    # Aggregate: year → cpc_group → count (primary CPC code only)
     data: dict = defaultdict(lambda: defaultdict(int))
     for p in state.search_result.patents:
-        if not p.filing_date:
+        if not p.filing_date or not p.cpc_codes:
             continue
         year = p.filing_date.year
-        groups = set(truncate_to_group(c) for c in p.cpc_codes)
-        for g in groups:
-            data[year][g] += 1
+        group = truncate_to_group(p.cpc_codes[0])
+        data[year][group] += 1
 
     # Also aggregate by semantic cluster
     cluster_data: dict = defaultdict(lambda: defaultdict(int))

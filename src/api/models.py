@@ -19,7 +19,7 @@ class SearchQuery(BaseModel):
     cpc_code: str | None = None
     date_from: str | None = None
     date_to: str | None = None
-    max_results: int = Field(default=500, le=2000)
+    max_results: int = Field(default=500, le=5000)
 
 
 class SearchResult(BaseModel):

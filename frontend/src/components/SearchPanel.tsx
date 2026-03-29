@@ -132,16 +132,37 @@ export function SearchPanel() {
       </div>
 
       {/* Max results */}
-      <div style={{ flex: "0 0 72px" }}>
+      <div style={{ flex: "0 0 72px", position: "relative" }}>
         <input
           type="number"
           value={maxResults}
           onChange={(e) => setMaxResults(Number(e.target.value))}
           min={10}
-          max={2000}
+          max={5000}
           step={50}
-          style={{ ...inputStyle, width: "100%", fontFamily: "var(--font-mono)" }}
+          title={maxResults > 2000 ? "Large searches may take several minutes" : undefined}
+          style={{
+            ...inputStyle,
+            width: "100%",
+            fontFamily: "var(--font-mono)",
+            borderColor: maxResults > 2000 ? "#f59e0b" : undefined,
+          }}
         />
+        {maxResults > 2000 && (
+          <span
+            style={{
+              position: "absolute",
+              right: -8,
+              top: -6,
+              fontSize: "0.625rem",
+              color: "#f59e0b",
+              fontFamily: "var(--font-mono)",
+            }}
+            title="Large searches may take several minutes"
+          >
+            ⚠
+          </span>
+        )}
       </div>
 
       {/* Search button */}

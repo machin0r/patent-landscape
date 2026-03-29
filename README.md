@@ -1,6 +1,13 @@
 # Patent Landscape Visualiser
 
-A Mission Control–style dashboard for exploring patent landscapes across deep tech domains. Built on the EPO OPS API — fetches, clusters, and semantically embeds up to 1,000 patents per query and presents them across an interactive, cross-filtered interface.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-64ffda)](https://patentscape.machinor.systems/)
+![Python](https://img.shields.io/badge/python-3.11+-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
+![React](https://img.shields.io/badge/React-18-61DAFB)
+![D3](https://img.shields.io/badge/D3-v7-f9a03c)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
+
+A Mission Control-style dashboard for exploring patent landscapes across deep tech domains. Built on the EPO OPS API — fetches, clusters, and semantically embeds up to 5,000 patents per query and presents them across an interactive, cross-filtered interface.
 
 ## Quick Start (React + FastAPI)
 
@@ -71,7 +78,7 @@ cd frontend && npm run dev
 |------|-------------|
 | Semantic scatter | UMAP 2D projection coloured by cluster / CPC / assignee / year. Pan, zoom, lasso-select. |
 | Filing timeline | Stacked area chart by CPC group or cluster. Brush x-axis to filter by year range. |
-| Technology space | D3 force-directed graph of CPC groups coloured by filing density (sparse → crowded). |
+| Technology space | Density grid of CPC subclasses coloured by filing density (sparse → crowded). |
 | Assignee panel | Ranked assignee cards with sparklines. Expand to detail view with charts and patent list. |
 | Cluster table | Semantic cluster summary with cross-domain badges. Click to filter scatter. |
 | Patent detail | Slide-in drawer: abstract, CPC chips, similar patents, Espacenet link. |

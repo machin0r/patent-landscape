@@ -3,10 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SearchPanel } from "./SearchPanel";
 import { FilterBar } from "./FilterBar";
 import { ScatterPlot } from "./ScatterPlot";
-import { AssigneePanel } from "./AssigneePanel";
-import { ClusterTable } from "./ClusterTable";
-import { Timeline } from "./Timeline";
-import { WhiteSpaceMap } from "./WhiteSpaceMap";
+import { SidebarTabs } from "./SidebarTabs";
+import { StatsBar } from "./StatsBar";
 import { PatentDetail } from "./PatentDetail";
 import { CrossDomainDrawer } from "./CrossDomain";
 import { usePatentStore } from "../stores/usePatentStore";
@@ -179,7 +177,6 @@ export function Layout() {
 
   const windowWidth = useWindowWidth();
   const isNarrow = windowWidth < 1200;
-  const isVeryNarrow = windowWidth < 900;
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -245,6 +242,9 @@ export function Layout() {
         </AnimatePresence>
       </header>
 
+      {/* ── Stats bar ── */}
+      {hasData && <StatsBar />}
+
       {/* ── Main canvas ── */}
       {isLoading && !hasData ? (
         <SearchLoadingScreen />
@@ -273,31 +273,6 @@ export function Layout() {
             <div style={{ flex: 1, overflow: "hidden", minHeight: 0 }}>
               <ScatterPlot />
             </div>
-
-            {/* Bottom row: timeline + whitespace */}
-            <div
-              style={{
-                height: isVeryNarrow ? 200 : 280,
-                flexShrink: 0,
-                display: "flex",
-                borderTop: "1px solid var(--border-subtle)",
-              }}
-            >
-              <div style={{ flex: 1, overflow: "hidden" }}>
-                <Timeline />
-              </div>
-              {!isVeryNarrow && (
-                <div
-                  style={{
-                    flex: 1,
-                    overflow: "hidden",
-                    borderLeft: "1px solid var(--border-subtle)",
-                  }}
-                >
-                  <WhiteSpaceMap />
-                </div>
-              )}
-            </div>
           </div>
 
           {/* Right / bottom: assignee panel + cluster table */}
@@ -313,19 +288,7 @@ export function Layout() {
               borderTop: isNarrow ? "1px solid var(--border-subtle)" : "none",
             }}
           >
-            <div style={{ flex: 1, overflow: "auto" }}>
-              <AssigneePanel />
-            </div>
-            <div
-              style={{
-                flex: 1,
-                overflow: "auto",
-                borderTop: isNarrow ? "none" : "1px solid var(--border-subtle)",
-                borderLeft: isNarrow ? "1px solid var(--border-subtle)" : "none",
-              }}
-            >
-              <ClusterTable />
-            </div>
+            <SidebarTabs isNarrow={isNarrow} />
           </div>
         </div>
       ) : (

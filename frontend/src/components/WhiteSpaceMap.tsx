@@ -1,26 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState, useCallback } from "react";
-import * as d3 from "d3";
+import { useMemo, useState, useCallback } from "react";
 import { api } from "../api/client";
 import type { WhitespaceNode } from "../api/client";
 import { usePatentStore } from "../stores/usePatentStore";
-
-// ─── Types ─────────────────────────────────────────────────────────────────
-
-interface SimNode extends WhitespaceNode {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  fx: number | null;
-  fy: number | null;
-}
-
-interface SimLink {
-  source: SimNode;
-  target: SimNode;
-  weight: number;
-}
 
 // ─── Constants ─────────────────────────────────────────────────────────────
 
@@ -31,10 +13,117 @@ const DENSITY_COLOR: Record<string, string> = {
   unknown: "#55556a",
 };
 
-const MAX_NODES = 50; // keep graph readable
+const DENSITY_ORDER: Record<string, number> = {
+  sparse: 0,
+  moderate: 1,
+  crowded: 2,
+  unknown: 3,
+};
 
 function densityColor(d: string): string {
   return DENSITY_COLOR[d] ?? DENSITY_COLOR.unknown;
+}
+
+/** Continuous green → orange → red based on count / maxCount (0–1). */
+function countColor(t: number): string {
+  // 0 = sparse green, 0.5 = moderate orange, 1 = crowded red
+  const clamped = Math.max(0, Math.min(1, t));
+  if (clamped < 0.5) {
+    // green → orange
+    const p = clamped * 2;
+    const r = Math.round(34 + (245 - 34) * p);
+    const g = Math.round(197 + (158 - 197) * p);
+    const b = Math.round(94 + (11 - 94) * p);
+    return `rgb(${r},${g},${b})`;
+  }
+  // orange → red
+  const p = (clamped - 0.5) * 2;
+  const r = Math.round(245 + (239 - 245) * p);
+  const g = Math.round(158 + (68 - 158) * p);
+  const b = Math.round(11 + (68 - 11) * p);
+  return `rgb(${r},${g},${b})`;
+}
+
+// Muted section colors for group headers
+const SECTION_COLORS: Record<string, string> = {
+  A: "#6366f1",
+  B: "#ec4899",
+  C: "#f59e0b",
+  D: "#22c55e",
+  E: "#14b8a6",
+  F: "#3b82f6",
+  G: "#a855f7",
+  H: "#ef4444",
+};
+
+function sectionColor(s: string): string {
+  return SECTION_COLORS[s] ?? "#55556a";
+}
+
+// ─── Cell component ────────────────────────────────────────────────────────
+
+function DensityCell({
+  node,
+  maxCount,
+  isSelected,
+  onClick,
+  onMouseEnter,
+  onMouseMove,
+  onMouseLeave,
+}: {
+  node: WhitespaceNode;
+  maxCount: number;
+  isSelected: boolean;
+  onClick: () => void;
+  onMouseEnter: (e: React.MouseEvent) => void;
+  onMouseMove: (e: React.MouseEvent) => void;
+  onMouseLeave: () => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const t = maxCount > 1 ? Math.log(node.count + 1) / Math.log(maxCount + 1) : 0;
+  const color = countColor(t);
+
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={(e) => { setHovered(true); onMouseEnter(e); }}
+      onMouseMove={onMouseMove}
+      onMouseLeave={() => { setHovered(false); onMouseLeave(); }}
+      style={{
+        background: color + (hovered ? "44" : "22"),
+        border: `1.5px solid ${isSelected ? "#ffffff" : color + (hovered ? "90" : "60")}`,
+        borderRadius: "var(--radius-sm)",
+        color: color,
+        fontSize: "0.625rem",
+        fontFamily: "var(--font-mono)",
+        padding: "4px 6px",
+        cursor: "pointer",
+        transition: "all 0.1s",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        gap: 1,
+        minWidth: 0,
+      }}
+    >
+      <span style={{
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        width: "100%",
+        textAlign: "left",
+      }}>
+        {node.id}
+      </span>
+      <span style={{
+        fontSize: "0.5625rem",
+        color: "var(--text-muted)",
+        opacity: 0.7,
+      }}>
+        {node.count}
+      </span>
+    </button>
+  );
 }
 
 // ─── Main component ────────────────────────────────────────────────────────
@@ -44,10 +133,6 @@ export function WhiteSpaceMap() {
   const selectedCpcGroups = usePatentStore((s) => s.selectedCpcGroups);
   const setSelectedCpcGroups = usePatentStore((s) => s.setSelectedCpcGroups);
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
-  const [dims, setDims] = useState({ w: 0, h: 0 });
   const [tooltip, setTooltip] = useState<{
     x: number;
     y: number;
@@ -55,229 +140,50 @@ export function WhiteSpaceMap() {
   } | null>(null);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["whitespace"],
-    queryFn: () => api.whitespace(),
+    queryKey: ["whitespace", "subclass"],
+    queryFn: () => api.whitespace("subclass"),
     enabled: hasData,
     retry: false,
     staleTime: Infinity,
   });
 
-  // ── ResizeObserver ────────────────────────────────────────────────────
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const obs = new ResizeObserver((entries) => {
-      const { width, height } = entries[0].contentRect;
-      if (width > 0 && height > 0) setDims({ w: width, h: height });
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+  // ── Group by section, sort sparse-first within each ───────────────────
+  const maxCount = useMemo(
+    () => Math.max(...(data?.nodes.map((n) => n.count) ?? [1])),
+    [data]
+  );
 
-  // ── Build simulation ──────────────────────────────────────────────────
-  useEffect(() => {
-    if (!data || !svgRef.current || dims.w === 0 || dims.h === 0) return;
+  const sections = useMemo(() => {
+    if (!data?.nodes.length) return [];
 
-    const svg = d3.select(svgRef.current);
-    svg.selectAll("*").remove();
+    const bySection = new Map<string, WhitespaceNode[]>();
+    for (const n of data.nodes) {
+      const sec = n.section || n.id[0];
+      if (!bySection.has(sec)) bySection.set(sec, []);
+      bySection.get(sec)!.push(n);
+    }
 
-    // Filter to top MAX_NODES nodes by count
-    const prev = positionsRef.current;
-    const topNodes: SimNode[] = [...data.nodes]
-      .sort((a, b) => b.count - a.count)
-      .slice(0, MAX_NODES)
-      .map((n) => {
-        const cached = prev.get(n.id);
-        return {
-          ...n,
-          x: cached ? cached.x : dims.w / 2 + (Math.random() - 0.5) * 40,
-          y: cached ? cached.y : dims.h / 2 + (Math.random() - 0.5) * 40,
-          vx: 0, vy: 0, fx: null, fy: null,
-        };
-      });
+    return [...bySection.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([sec, nodes]) => ({
+        section: sec,
+        nodes: nodes.sort(
+          (a, b) => (DENSITY_ORDER[a.density] ?? 3) - (DENSITY_ORDER[b.density] ?? 3)
+        ),
+      }));
+  }, [data]);
 
-    const nodeIds = new Set(topNodes.map((n) => n.id));
-
-    // Only keep links where both endpoints are shown
-    const links: SimLink[] = data.links
-      .filter((l) => nodeIds.has(l.source as string) && nodeIds.has(l.target as string))
-      .map((l) => ({ ...(l as any), weight: l.weight }));
-
-    // Scales
-    const maxCount = d3.max(topNodes, (d) => d.count) ?? 1;
-    const rScale = d3.scaleSqrt().domain([0, maxCount]).range([5, 28]);
-
-    const maxWeight = d3.max(links, (d) => d.weight) ?? 1;
-    const wScale = d3.scaleLinear().domain([1, maxWeight]).range([0.5, 3]);
-
-    // ── Force simulation ────────────────────────────────────────────────
-    const extent = Math.min(dims.w, dims.h);
-
-    const sim = d3
-      .forceSimulation<SimNode>(topNodes)
-      .force(
-        "link",
-        d3
-          .forceLink<SimNode, SimLink>(links)
-          .id((d) => d.id)
-          .strength(0.2)
-          .distance((d) => {
-            const s = d.source as SimNode;
-            const t = d.target as SimNode;
-            return rScale(s.count) + rScale(t.count) + 30;
-          })
-      )
-      .force("charge", d3.forceManyBody<SimNode>().strength(-160).distanceMax(extent * 0.35))
-      .force("center", d3.forceCenter(dims.w / 2, dims.h / 2).strength(0.05))
-      .force(
-        "collision",
-        d3.forceCollide<SimNode>().radius((d) => rScale(d.count) + 6)
+  // ── Handlers ─────────────────────────────────────────────────────────
+  const handleClick = useCallback(
+    (id: string) => {
+      const current = selectedCpcGroups;
+      setSelectedCpcGroups(
+        current.includes(id) ? current.filter((g) => g !== id) : [...current, id]
       );
+    },
+    [selectedCpcGroups, setSelectedCpcGroups]
+  );
 
-    // ── SVG layers ──────────────────────────────────────────────────────
-    const linkLayer = svg.append("g").attr("class", "links");
-    const nodeLayer = svg.append("g").attr("class", "nodes");
-
-    // ── Links ───────────────────────────────────────────────────────────
-    const opScale = d3.scaleLinear().domain([1, maxWeight]).range([0.06, 0.25]);
-    const linkEls = linkLayer
-      .selectAll<SVGLineElement, SimLink>("line")
-      .data(links)
-      .enter()
-      .append("line")
-      .attr("stroke", (d) => `rgba(255,255,255,${opScale(d.weight)})`)
-      .attr("stroke-width", (d) => wScale(d.weight));
-
-    // ── Nodes (group: circle + label) ───────────────────────────────────
-    const nodeEls = nodeLayer
-      .selectAll<SVGGElement, SimNode>("g")
-      .data(topNodes)
-      .enter()
-      .append("g")
-      .attr("cursor", "pointer");
-
-    // Circle fill
-    nodeEls
-      .append("circle")
-      .attr("class", "node-circle")
-      .attr("r", (d) => rScale(d.count))
-      .attr("fill", (d) => densityColor(d.density) + "22")
-      .attr("stroke", (d) => densityColor(d.density))
-      .attr("stroke-width", 1);
-
-    // Label — shown only when node is large enough
-    nodeEls
-      .append("text")
-      .attr("class", "node-label")
-      .attr("text-anchor", "middle")
-      .attr("dominant-baseline", "middle")
-      .attr("font-family", "IBM Plex Mono, monospace")
-      .attr("pointer-events", "none")
-      .text((d) => d.section?.slice(0, 12) ?? d.id)
-      .each(function (d) {
-        const r = rScale(d.count);
-        const fontSize = Math.min(r * 0.55, 9);
-        d3.select(this)
-          .attr("font-size", fontSize)
-          .attr("fill", densityColor(d.density))
-          .attr("opacity", r >= 14 ? 0.9 : 0);
-      });
-
-    // ── Apply current selection state (survives dims-triggered rebuilds) ─
-    const currentSelection = usePatentStore.getState().selectedCpcGroups;
-    nodeEls.each(function (d) {
-      const isSelected = currentSelection.includes(d.id);
-      d3.select(this)
-        .select("circle")
-        .attr("stroke", isSelected ? "#ffffff" : densityColor(d.density))
-        .attr("stroke-width", isSelected ? 2.5 : 1);
-    });
-
-    // ── Drag ─────────────────────────────────────────────────────────────
-    const dragBehavior = d3
-      .drag<SVGGElement, SimNode>()
-      .on("start", (event, d) => {
-        if (!event.active) sim.alphaTarget(0.1).restart();
-        d.fx = d.x;
-        d.fy = d.y;
-      })
-      .on("drag", (event, d) => {
-        d.fx = event.x;
-        d.fy = event.y;
-      })
-      .on("end", (event, d) => {
-        if (!event.active) sim.alphaTarget(0);
-        d.fx = null;
-        d.fy = null;
-      });
-
-    nodeEls.call(dragBehavior);
-
-    // ── Hover ─────────────────────────────────────────────────────────────
-    nodeEls
-      .on("mouseenter", (event, d) => {
-        d3.select(event.currentTarget)
-          .select("circle")
-          .attr("fill", densityColor(d.density) + "44");
-        setTooltip({ x: event.clientX, y: event.clientY, node: d });
-      })
-      .on("mousemove", (event, d) => {
-        setTooltip({ x: event.clientX, y: event.clientY, node: d });
-      })
-      .on("mouseleave", (event, d) => {
-        d3.select(event.currentTarget)
-          .select("circle")
-          .attr("fill", densityColor(d.density) + "22");
-        setTooltip(null);
-      });
-
-    // ── Click ─────────────────────────────────────────────────────────────
-    nodeEls.on("click", (_event, d) => {
-      const current = usePatentStore.getState().selectedCpcGroups;
-      usePatentStore.getState().setSelectedCpcGroups(
-        current.includes(d.id) ? current.filter((g) => g !== d.id) : [...current, d.id]
-      );
-    });
-
-    // ── Tick ──────────────────────────────────────────────────────────────
-    sim.on("tick", () => {
-      // Clamp nodes to SVG bounds and cache positions
-      for (const d of topNodes) {
-        const r = rScale(d.count);
-        d.x = Math.max(r, Math.min(dims.w - r, d.x));
-        d.y = Math.max(r, Math.min(dims.h - r, d.y));
-        positionsRef.current.set(d.id, { x: d.x, y: d.y });
-      }
-
-      linkEls
-        .attr("x1", (d) => d.source.x)
-        .attr("y1", (d) => d.source.y)
-        .attr("x2", (d) => d.target.x)
-        .attr("y2", (d) => d.target.y);
-
-      nodeEls.attr("transform", (d) => `translate(${d.x},${d.y})`);
-    });
-
-    return () => {
-      sim.stop();
-    };
-  }, [data, dims]);
-
-  // ── Update selected highlights (separate from simulation) ─────────────
-  useEffect(() => {
-    if (!svgRef.current) return;
-    d3.select(svgRef.current)
-      .selectAll<SVGGElement, SimNode>("g.nodes > g")
-      .each(function (d) {
-        const isSelected = selectedCpcGroups.includes(d.id);
-        d3.select(this)
-          .select("circle")
-          .attr("stroke", isSelected ? "#ffffff" : densityColor(d.density))
-          .attr("stroke-width", isSelected ? 2.5 : 1);
-      });
-  }, [selectedCpcGroups]);
-
-  // ── Legend ────────────────────────────────────────────────────────────
   const handleClearSelection = useCallback(() => {
     setSelectedCpcGroups([]);
   }, [setSelectedCpcGroups]);
@@ -359,8 +265,8 @@ export function WhiteSpaceMap() {
         )}
       </div>
 
-      {/* Graph area */}
-      <div ref={containerRef} style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+      {/* Grid area */}
+      <div style={{ flex: 1, overflow: "auto", padding: "8px 10px" }}>
         {isLoading ? (
           <div style={centreStyle}>
             <Spinner />
@@ -371,79 +277,140 @@ export function WhiteSpaceMap() {
             <span style={{ opacity: 0.4 }}>No whitespace data</span>
           </div>
         ) : (
-          <svg
-            ref={svgRef}
-            width={dims.w}
-            height={dims.h}
-            style={{ display: "block" }}
-          />
-        )}
+          sections.map(({ section, nodes }) => (
+            <div key={section} style={{ marginBottom: 10 }}>
+              {/* Section header */}
+              <div
+                style={{
+                  fontSize: "0.625rem",
+                  fontFamily: "var(--font-mono)",
+                  color: sectionColor(section),
+                  textTransform: "uppercase",
+                  letterSpacing: "0.06em",
+                  padding: "2px 0 4px",
+                  borderBottom: `1px solid ${sectionColor(section)}25`,
+                  marginBottom: 4,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <span>{section}</span>
+                <span style={{ color: "var(--text-muted)", opacity: 0.5 }}>
+                  {nodes.length}
+                </span>
+              </div>
 
-        {/* Tooltip */}
-        {tooltip && (
-          <div
-            style={{
-              position: "fixed",
-              left: tooltip.x + 12,
-              top: tooltip.y - 10,
-              background: "#1a1a26",
-              border: "1px solid #2a2a3a",
-              borderRadius: "var(--radius-md)",
-              padding: "8px 10px",
-              pointerEvents: "none",
-              zIndex: 100,
-              minWidth: 140,
-            }}
-          >
-            <div
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.8125rem",
-                fontWeight: 600,
-                color: densityColor(tooltip.node.density),
-                marginBottom: 4,
-              }}
-            >
-              {tooltip.node.id}
+              {/* Cells grid */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(64px, 1fr))",
+                  gap: 3,
+                }}
+              >
+                {nodes.map((node) => (
+                  <DensityCell
+                    key={node.id}
+                    node={node}
+                    maxCount={maxCount}
+                    isSelected={selectedCpcGroups.includes(node.id)}
+                    onClick={() => handleClick(node.id)}
+                    onMouseEnter={(e) =>
+                      setTooltip({ x: e.clientX, y: e.clientY, node })
+                    }
+                    onMouseMove={(e) =>
+                      setTooltip((prev) =>
+                        prev ? { ...prev, x: e.clientX, y: e.clientY } : null
+                      )
+                    }
+                    onMouseLeave={() => setTooltip(null)}
+                  />
+                ))}
+              </div>
             </div>
-            <div
-              style={{
-                fontSize: "0.75rem",
-                color: "var(--text-secondary)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-              }}
-            >
-              <span>
-                <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
-                  patents{" "}
-                </span>
-                <span style={{ fontFamily: "var(--font-mono)" }}>{tooltip.node.count}</span>
-              </span>
-              <span>
-                <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
-                  density{" "}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: densityColor(tooltip.node.density),
-                  }}
-                >
-                  {tooltip.node.density}
-                </span>
-              </span>
-              <span>
-                <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
-                  section{" "}
-                </span>
-                <span style={{ fontFamily: "var(--font-mono)" }}>{tooltip.node.section}</span>
-              </span>
-            </div>
-          </div>
+          ))
         )}
       </div>
+
+      {/* Tooltip */}
+      {tooltip && (
+        <div
+          ref={(el) => {
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            let x = tooltip.x + 12;
+            let y = tooltip.y - 10;
+            if (x + rect.width > vw - 8) x = tooltip.x - rect.width - 12;
+            if (y + rect.height > vh - 8) y = vh - rect.height - 8;
+            if (x < 8) x = 8;
+            if (y < 8) y = 8;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+          }}
+          style={{
+            position: "fixed",
+            left: -9999,
+            top: -9999,
+            background: "#1a1a26",
+            border: "1px solid #2a2a3a",
+            borderRadius: "var(--radius-md)",
+            padding: "8px 10px",
+            pointerEvents: "none",
+            zIndex: 100,
+            minWidth: 140,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.8125rem",
+              fontWeight: 600,
+              color: densityColor(tooltip.node.density),
+              marginBottom: 4,
+            }}
+          >
+            {tooltip.node.id}
+          </div>
+          <div
+            style={{
+              fontSize: "0.75rem",
+              color: "var(--text-secondary)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+            }}
+          >
+            <span>
+              <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
+                patents{" "}
+              </span>
+              <span style={{ fontFamily: "var(--font-mono)" }}>{tooltip.node.count}</span>
+            </span>
+            <span>
+              <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
+                density{" "}
+              </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  color: densityColor(tooltip.node.density),
+                }}
+              >
+                {tooltip.node.density}
+              </span>
+            </span>
+            <span>
+              <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}>
+                section{" "}
+              </span>
+              <span style={{ fontFamily: "var(--font-mono)" }}>{tooltip.node.section}</span>
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

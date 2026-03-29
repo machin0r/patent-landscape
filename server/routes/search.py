@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
 from pydantic import BaseModel
 from server.state import state
 from src.api.models import SearchQuery
@@ -24,7 +24,11 @@ class SearchResponse(BaseModel):
 
 
 @router.post("/search", response_model=SearchResponse)
-async def run_search(req: SearchRequest):
+async def run_search(
+    req: SearchRequest,
+    x_epo_key: str | None = Header(None),
+    x_epo_secret: str | None = Header(None),
+):
     search_query = SearchQuery(
         query=req.query,
         cpc_code=req.cpc_code,
@@ -34,7 +38,11 @@ async def run_search(req: SearchRequest):
     )
 
     state.clear()
-    result = await fetch_patents(search_query)
+    result = await fetch_patents(
+        search_query,
+        epo_consumer_key=x_epo_key,
+        epo_consumer_secret=x_epo_secret,
+    )
     state.search_result = result
     state.dataframe = patents_to_dataframe(result.patents)
     state.assignee_summary = assignee_summary(result.patents)

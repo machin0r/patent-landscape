@@ -74,7 +74,10 @@
       "inventors": [
         "KARLBERG, Jan-Ove Almli,",
         "VALVÅG, Steffen Viken,",
-        "KREUTZER, Tor"
+        "KREUTZER, Tor,",
+        "Karlberg, Jan-Ove Almli,",
+        "Valvåg, Steffen Viken,",
+        "Kreutzer, Tor"
       ],
       "cpc_codes": [
         "G06F16/243",

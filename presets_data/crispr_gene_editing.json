@@ -175,7 +175,6 @@
         "C07K14/005",
         "C12N9/1252",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/86",
         "C12N15/90",
@@ -288,15 +287,11 @@
       "cpc_codes": [
         "A61K48/005",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/86",
         "C12N15/907",
         "C12Q1/6816",
         "A61K38/00",
-        "C07K2319/00",
-        "C07K2319/80",
-        "C07K2319/85",
         "C12N2310/20",
         "C12N2750/00043",
         "C12N2750/14143"
@@ -320,14 +315,10 @@
         "C07K14/005",
         "C12N9/1252",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
-        "C07K2319/00",
-        "C07K2319/09",
         "C12N2310/20",
-        "C12N2795/18022",
-        "C12Y207/07007"
+        "C12N2795/18022"
       ],
       "abstract": "Provided are compositions and methods that include an engineered DNA polymerase used in combination with a Cas9 protein. The combination exhibits improved on-target chromosomal alterations, increases the proportion of precise 1- to 3-base-pair insertions at target sites, and reduces translocations caused by previously available systems. Wherein a fusion protein comprises a segment of an MS2 bacteriophage coat protein.",
       "citation_count": null
@@ -415,7 +406,6 @@
       "cpc_codes": [
         "A61K47/595",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
         "C12N15/63",
@@ -511,7 +501,6 @@
         "C07K16/2812",
         "C12N9/22",
         "C12N9/222",
-        "C12N9/226",
         "C12N15/1138",
         "C07K14/005",
         "C07K16/289",
@@ -815,7 +804,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/226",
         "C12N9/90",
         "C12N15/102",
         "C12N15/81",
@@ -851,7 +839,6 @@
       "cpc_codes": [
         "C07K14/47",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/88",
         "C12N2310/20"
@@ -1537,7 +1524,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/1024",
         "C12N15/1082",
@@ -2457,8 +2443,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/224",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/11",
         "C12N15/113",
@@ -3012,14 +2996,10 @@
         "C07K14/005",
         "C12N9/1252",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
-        "C07K2319/00",
-        "C07K2319/09",
         "C12N2310/20",
-        "C12N2795/18022",
-        "C12Y207/07007"
+        "C12N2795/18022"
       ],
       "abstract": "The present invention provides compositions and methods comprising an engineered DNA polymerase for use in combination with a Cas9 protein. The combination exhibits improved in-target chromosomal alterations, increases the proportion of precise 1 to 3 base pair insertions at the target site, and reduces translocation caused by previously available systems.",
       "citation_count": null
@@ -4420,6 +4400,30 @@
       "citation_count": null
     },
     {
+      "patent_id": "CN119095956A",
+      "title": "Cas protein, corresponding gene editing system and application thereof",
+      "filing_date": "2024-05-11",
+      "publication_date": "2024-12-06",
+      "assignees": [
+        "尧唐 上海 生物科技有限公司"
+      ],
+      "inventors": [
+        "张红玲"
+      ],
+      "cpc_codes": [
+        "A61K48/00",
+        "C07K19/00",
+        "C12N9/14",
+        "C12N9/22",
+        "C12N15/113",
+        "C12N15/62",
+        "C12N15/85",
+        "C12Q1/6816"
+      ],
+      "abstract": "The invention provides a Cas protein, a composition containing the Cas protein, and a CRISPR-Cas system. Further, methods of using these compositions, CRISPR-Cas systems, and uses of these compositions, CRISPR-Cas systems are provided. Also provided is a cell comprising a Cas protein, a composition, a CRISPR-Cas system.",
+      "citation_count": null
+    },
+    {
       "patent_id": "CN119095968A",
       "title": "CRISPR ENZYMES, METHODS, SYSTEMS AND USES THEREOF",
       "filing_date": "2022-12-16",
@@ -4670,7 +4674,6 @@
         "A61P43/00",
         "C12N5/0636",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/96",
         "C12N15/11",
         "C12N15/111",
@@ -6099,39 +6102,6 @@
       "citation_count": null
     },
     {
-      "patent_id": "CN118996012A",
-      "title": "Kit for rapidly detecting avian leukosis J subtype based on CRISPR/Cas13a system",
-      "filing_date": "2024-09-26",
-      "publication_date": "2024-11-22",
-      "assignees": [
-        "西南大学"
-      ],
-      "inventors": [
-        "陈述涛,",
-        "王海威,",
-        "王启贵",
-        "兰茜,",
-        "谭敏,",
-        "张誉,",
-        "周欣怡,",
-        "廖如玉,",
-        "李宇航,",
-        "刘澄,",
-        "刘欣雨,"
-      ],
-      "cpc_codes": [
-        "C12N9/22",
-        "C12N15/11",
-        "C12Q1/6844",
-        "C12Q1/702",
-        "C12N2310/20",
-        "C12N2320/10",
-        "C12Q2600/158"
-      ],
-      "abstract": "The invention discloses a kit for rapidly detecting avian leukosis J subtype based on a CRISPR/Cas13a (clustered regularly interspaced short palindromic repeats/associated protein 13a) system, the method is a method for detecting ALV-J (avian leukosis virus-J) based on the CRISPR/Cas13a system and RAA amplification combination, an oligonucleotide probe is designed as a substrate for CRISPR/Cas13a trans-cleavage, and a detectable signal is generated. According to the method, a detection signal is amplified twice through RAA amplification and T7 transcription, so that the detection sensitivity can be greatly improved. The detection method also has good specificity, can clearly distinguish other poultry viruses, does not need expensive experimental equipment and special laboratory environment, and is rapid and efficient. The method is of great significance to biological research and on-site detection of ALV-J.",
-      "citation_count": null
-    },
-    {
       "patent_id": "CN118995668A",
       "title": "Novel CRISPR-Cas12i system and application thereof",
       "filing_date": "2023-04-25",
@@ -6591,7 +6561,6 @@
       "cpc_codes": [
         "A01H1/06",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/96",
         "C12N15/01",
         "C12N15/102",
@@ -6742,6 +6711,30 @@
         "Y02A50/30"
       ],
       "abstract": "The present invention relates to the technical field of genetic engineering. Disclosed are a Cas9 protein, a type II CRISPR/Cas9 gene editing system and a use. In the present invention, a Cas9 protein is selected, and the amino acid sequence of the Cas9 protein is as shown in any one of SEQ ID NOs: 1-3. The present invention also provides a nucleotide sequence encoding the Cas9 protein. The present invention provides a type II CRISPR/Cas9 gene editing system, comprising the Cas9 protein, an accessory protein, and CRISPRRNA and tracrRNA sequences. By using the type II CRISPR/Cas9 gene editing system of the present invention, a gene editing function can be implemented in prokaryotic cells or eukaryotic cells under the guidance of crRNA. The discovery of the Cas9 protein and the gene editing system of the present invention increases the types of gene editing tools, and plays an important role in promoting the application of gene editing to clinical treatment.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "WO2024230842A1",
+      "title": "CAS PROTEIN, CORRESPONDING GENE EDITING SYSTEM THEREOF AND USE THEREOF",
+      "filing_date": "2024-05-11",
+      "publication_date": "2024-11-14",
+      "assignees": [
+        "尧唐 上海 生物科技有限公司"
+      ],
+      "inventors": [
+        "张红玲"
+      ],
+      "cpc_codes": [
+        "A61K48/00",
+        "C07K19/00",
+        "C12N9/14",
+        "C12N9/22",
+        "C12N15/113",
+        "C12N15/62",
+        "C12N15/85",
+        "C12Q1/6816"
+      ],
+      "abstract": "Provided are a Cas protein, and a composition comprising same and a CRISPR-Cas system. Furthermore, provided are a method for using the composition and the CRISPR-Cas system and the use thereof. Also provided is a cell comprising the Cas protein, the composition and the CRISPR-Cas system.",
       "citation_count": null
     },
     {
@@ -7097,14 +7090,10 @@
         "C07K14/005",
         "C12N9/1252",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
-        "C07K2319/00",
-        "C07K2319/09",
         "C12N2310/20",
-        "C12N2795/18022",
-        "C12Y207/07007"
+        "C12N2795/18022"
       ],
       "abstract": "Provided are compositions and methods that include an engineered DNA polymerase used in combination with a Cas9 protein. The combination exhibits improved on-target chromosomal alterations, increases the proportion of precise 1- to 3-base-pair insertions at target sites, and reduces translocations caused by previously available systems. Wherein a fusion protein comprises a segment of an MS2 bacteriophage coat protein.",
       "citation_count": null
@@ -7125,15 +7114,11 @@
       "cpc_codes": [
         "A61K48/005",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/86",
         "C12N15/907",
         "C12Q1/6816",
         "A61K38/00",
-        "C07K2319/00",
-        "C07K2319/80",
-        "C07K2319/85",
         "C12N2310/20",
         "C12N2750/00043",
         "C12N2750/14143"
@@ -8780,7 +8765,6 @@
       "cpc_codes": [
         "C12N9/14",
         "C12N9/22",
-        "C12N9/226",
         "C12N9/52",
         "C12N9/96",
         "C12N15/102",
@@ -9522,7 +9506,6 @@
         "A61P25/28",
         "A61P43/00",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/78",
         "C12N15/102",
         "C12N15/1082",
@@ -10846,18 +10829,13 @@
         "JONES, BRITTA"
       ],
       "cpc_codes": [
-        "A61K38/17",
-        "A61K48/0058",
-        "A61P31/20",
         "C07K14/4703",
         "C12N9/1007",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/11",
         "C12N15/113",
         "C12N15/1131",
         "C12N15/88",
-        "C12N15/907",
         "C07K2319/81",
         "C12N2310/11",
         "C12N2310/20",
@@ -11364,8 +11342,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/224",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/11",
         "C12N15/113",
@@ -11747,7 +11723,6 @@
         "C07K14/005",
         "C12N9/1252",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/86",
         "C12N15/90",
@@ -12555,7 +12530,6 @@
         "C07K14/005",
         "C07K14/4705",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/226",
         "C12N15/113",
         "C12N15/63",
@@ -12640,7 +12614,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/87",
         "C12N15/88",
@@ -13821,7 +13794,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/1024",
         "C12N15/1082",
@@ -15130,7 +15102,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/113",
         "C12P19/34",
         "C12Q1/68",
@@ -15172,7 +15143,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/113",
         "C12P19/34",
         "C12Q1/68",
@@ -16024,14 +15994,12 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/11",
         "C12N15/1131",
         "C12Q1/6825",
         "C12Q1/70",
         "C12Q1/701",
         "C12N2310/20",
-        "G01N2333/165",
         "Y02A50/30"
       ],
       "abstract": "Provided are a CRISPR-Cas 13 system for detecting SARS-CoV-2, and a kit thereof and a method therefor. The CRISPR-Cas13a system comprises Cas13a protein and crRNA or a complex formed by the Cas13a protein and the crRNA. The crRNA comprises a first guide RNA and a second guide RNA, and the first guide RNA and the second guide RNA are respectively selected from at least one of sequences SEQ ID NOs.1-33. The system, the kit and the method have the advantages of a simple scheme and high sensitivity, and can be accurately used for detecting SARS-CoV-2.",
@@ -16644,14 +16612,12 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/11",
         "C12N15/1131",
         "C12Q1/6825",
         "C12Q1/70",
         "C12Q1/701",
         "C12N2310/20",
-        "G01N2333/165",
         "Y02A50/30"
       ],
       "abstract": "Provided herein is a CRISPR-Cas13 system, a kit and a method for detecting SARS-COV-2. The CRISPR-Cas13a system includes a Cas13a protein and crRNA, or a complex formed by Cas13a protein and crRNA. The crRNA includes a first guide RNA and a second guide RNA, the first guide RNA and the second guide RNA having at least one sequence selected from SEQ ID NOs: 1 to 33, respectively.",
@@ -17735,7 +17701,6 @@
         "C07K14/70539",
         "C12N5/0647",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/11",
         "C12N15/111",
@@ -18703,8 +18668,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/224",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/11",
         "C12N15/113",
@@ -18763,7 +18726,6 @@
         "C12N9/22",
         "C12N15/102",
         "C12N15/113",
-        "C07K2319/09",
         "C12N2310/20"
       ],
       "abstract": "The present invention provides a non-naturally occurring composition comprising a CRISPR nuclease comprising a sequence having at least 90% identity to the amino acid sequence selected from the group consisting of SEQ ID NOs: 1-22 or a nucleic acid molecule comprising a sequence encoding the CRISPR nuclease.",
@@ -19368,7 +19330,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
         "C07K2319/03",
@@ -19622,7 +19583,6 @@
       "cpc_codes": [
         "C12N9/14",
         "C12N9/22",
-        "C12N9/226",
         "C12N9/52",
         "C12N9/96",
         "C12N15/102",
@@ -19662,7 +19622,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/111",
         "C12N15/113",
@@ -20811,7 +20770,6 @@
         "A61P25/28",
         "A61P43/00",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/78",
         "C12N15/102",
         "C12N15/1082",
@@ -21262,19 +21220,12 @@
         "WILSON, Christopher"
       ],
       "cpc_codes": [
-        "A61K48/00",
-        "A61P35/00",
-        "C07K14/7051",
-        "C12N5/0636",
         "C12N9/16",
-        "C12N9/226",
-        "C12N15/102",
         "C12N15/1137",
         "C12Y301/03048",
         "C12N9/22",
         "C12N2310/20",
-        "C12N2310/3519",
-        "C12N2310/531"
+        "C12N2310/3519"
       ],
       "abstract": "The present disclosure relates to CRISPR-related systems and components for targeting, editing, and/or modulating expression of a PTPN2 (Protein Tyrosine Phosphatase Non-Receptor Type 2) gene. The present disclosure also relates to methods and applications thereof in connection with engineered cells including T cells or T cell precursors.",
       "citation_count": null
@@ -21691,7 +21642,6 @@
         "C07K14/70596",
         "C12N5/0636",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/00",
         "C07K2319/03"
       ],
@@ -21797,17 +21747,10 @@
         "WILSON, Christopher"
       ],
       "cpc_codes": [
-        "A61K40/11",
-        "A61P35/00",
-        "C07K14/7051",
-        "C12N5/0636",
-        "C12N9/226",
         "C12N15/1135",
-        "C12N15/63",
         "C12N9/22",
         "C12N2310/20",
-        "C12N2310/3519",
-        "C12N2310/531"
+        "C12N2310/3519"
       ],
       "abstract": "The present disclosure is directed to CRISPR-related systems and components for targeting, editing, and/or modulating expression of a FLI-1 (Friend virus leukemia integration 1 transcription factor; Fli-1 Proto-Oncogene, ETS Transcription Factor) gene. The present disclosure also relates to methods and applications thereof in connection with engineered cells including T cells or T cell precursors.",
       "citation_count": null
@@ -22359,7 +22302,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/111",
         "C12N15/113",
@@ -22947,21 +22889,17 @@
         "王邱道"
       ],
       "cpc_codes": [
-        "A61K38/465",
         "A61K48/005",
         "A61P31/00",
         "A61P35/00",
-        "C12N5/0686",
+        "A61P35/02",
         "C12N9/22",
         "C12N15/113",
-        "C12N15/85",
         "C12Q1/6816",
         "C07K2319/00",
         "C07K2319/09",
         "C07K2319/095",
-        "C12N2310/20",
-        "C12N2510/00",
-        "C12N2800/107"
+        "C12N2310/20"
       ],
       "abstract": "A Cas13 protein, a CRISPR-Cas system, and a use thereof, relating to the field of biotechnology. Provided is a Cas13 protein, comprising the Cas13 proteins having the amino acid sequences represented by SEQ ID NO.1 to SEQ ID NO.10, which are named as Cas13a_2, Cas13b_1, Cas13b_2, Cas13d_2, Cas13T_1, Cas13T_4, Cas13T_5, Cas13T_6, Cas13T_7, and Cas13T_8, respectively. The 10 Cas13 proteins have low homology to reported Cas13 proteins, and show RNA nuclease activity. Therefore, the 10 Cas13 proteins all have great application prospects in gene editing.",
       "citation_count": null
@@ -23135,7 +23073,6 @@
         "A61P7/04",
         "C07K14/755",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/113",
         "C12N2310/20"
       ],
@@ -24399,7 +24336,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/226",
         "C12N15/113",
         "C12Q1/34",
         "C12Q1/682",
@@ -24948,6 +24884,74 @@
         "C12N2310/20"
       ],
       "abstract": "Provided herein are gene repressor systems comprising repressor fusion proteins, such as repressor fusion proteins comprising DNA binding proteins, in some cases catalytically dead CRISPR proteins and guide nucleic acids (gRNA), useful in the repression of genes. Also provided are methods of using such systems to repress transcription of genes.",
+      "citation_count": null
+    },
+    {
+      "patent_id": "MY201573A",
+      "title": "MATERIALS AND METHODS FOR ENGINEERING CELLS AND USES THEREOF IN IMMUNO-ONCOLOGY",
+      "filing_date": "2018-05-11",
+      "publication_date": "2024-03-02",
+      "assignees": [
+        "CRISPR THERAPEUTICS"
+      ],
+      "inventors": [
+        "TERRETT, Jonathan Alexander,",
+        "KALAITZIDIS, Demetrios,",
+        "KLEIN, Lawrence"
+      ],
+      "cpc_codes": [
+        "A61K35/17",
+        "A61K39/001112",
+        "A61K39/001138",
+        "A61K40/11",
+        "A61K40/31",
+        "A61K40/421",
+        "A61K40/4211",
+        "A61K40/4213",
+        "A61K40/4215",
+        "A61K40/4232",
+        "A61K48/005",
+        "A61K48/0066",
+        "A61P35/00",
+        "C07K14/7051",
+        "C07K14/70517",
+        "C07K14/70521",
+        "C07K14/70539",
+        "C07K14/70578",
+        "C07K16/2803",
+        "C12N5/0634",
+        "C12N5/0636",
+        "C12N9/22",
+        "C12N15/102",
+        "C12N15/113",
+        "C12N15/62",
+        "C12N15/63",
+        "C12N15/86",
+        "C12N15/907",
+        "A61K38/00",
+        "A61K2039/5156",
+        "A61K2039/5158",
+        "A61K40/50",
+        "A61K2121/00",
+        "A61K2239/31",
+        "A61K2239/38",
+        "A61K2239/48",
+        "A61K2239/56",
+        "A61K2300/00",
+        "C07K2317/24",
+        "C07K2317/622",
+        "C07K2319/00",
+        "C07K2319/02",
+        "C07K2319/03",
+        "C07K2319/30",
+        "C07K2319/33",
+        "C12N15/1138",
+        "C12N2310/20",
+        "C12N2510/00",
+        "C12N2750/14143",
+        "C12Q2521/301"
+      ],
+      "abstract": "Materials and methods for producing genome-edited cells engineered to express a chimeric antigen receptor (CAR) construct on the cell surface, and materials and methods for genome editing to modulate the expression, function, or activity of one or more immuno-oncology related genes in a cell, and materials and methods for treating a patient using the genome-edited engineered cells. [Fig. 13A]",
       "citation_count": null
     },
     {
@@ -25904,7 +25908,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/226",
         "C12N15/11",
         "C12N15/1131",
         "C12Q1/6851",
@@ -26470,7 +26473,6 @@
         "A61K48/0075",
         "C07K14/755",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/113",
         "C12N15/52",
@@ -27124,7 +27126,6 @@
       "cpc_codes": [
         "C12N5/04",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/102",
         "C12N15/11",
         "C12N15/111",
@@ -27136,7 +27137,6 @@
         "C12N15/902",
         "C07K2319/09",
         "C07K2319/60",
-        "C12N9/224",
         "C12N2310/20",
         "C12N2510/00",
         "C12N2800/80"
@@ -27187,7 +27187,6 @@
         "A61P27/02",
         "A61P31/22",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/1133",
         "C12N2310/10",
@@ -28218,6 +28217,70 @@
       "citation_count": null
     },
     {
+      "patent_id": "IL270415A",
+      "title": "IL270415A",
+      "filing_date": "2019-11-04",
+      "publication_date": "2020-01-30",
+      "assignees": [
+        "CRISPR THERAPEUTICS"
+      ],
+      "inventors": [],
+      "cpc_codes": [
+        "A61K35/17",
+        "A61K39/001112",
+        "A61K39/001138",
+        "A61K40/11",
+        "A61K40/31",
+        "A61K40/421",
+        "A61K40/4211",
+        "A61K40/4213",
+        "A61K40/4215",
+        "A61K40/4232",
+        "A61K48/005",
+        "A61K48/0066",
+        "A61P35/00",
+        "C07K14/7051",
+        "C07K14/70517",
+        "C07K14/70521",
+        "C07K14/70539",
+        "C07K14/70578",
+        "C07K16/2803",
+        "C12N5/0634",
+        "C12N5/0636",
+        "C12N9/22",
+        "C12N15/102",
+        "C12N15/113",
+        "C12N15/62",
+        "C12N15/63",
+        "C12N15/86",
+        "C12N15/907",
+        "A61K38/00",
+        "A61K2039/5156",
+        "A61K2039/5158",
+        "A61K40/50",
+        "A61K2121/00",
+        "A61K2239/31",
+        "A61K2239/38",
+        "A61K2239/48",
+        "A61K2239/56",
+        "A61K2300/00",
+        "C07K2317/24",
+        "C07K2317/622",
+        "C07K2319/00",
+        "C07K2319/02",
+        "C07K2319/03",
+        "C07K2319/30",
+        "C07K2319/33",
+        "C12N15/1138",
+        "C12N2310/20",
+        "C12N2510/00",
+        "C12N2750/14143",
+        "C12Q2521/301"
+      ],
+      "abstract": "",
+      "citation_count": null
+    },
+    {
       "patent_id": "US2024115739A1",
       "title": "SYNTHETIC CAS12A FOR ENHANCED MULTIPLEX GENE CONTROL AND EDITING",
       "filing_date": "2022-02-11",
@@ -28812,7 +28875,6 @@
         "A61P43/00",
         "C12N5/0636",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/96",
         "C12N15/11",
         "C12N15/111",
@@ -29034,7 +29096,6 @@
       "cpc_codes": [
         "A01K67/0275",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/113",
         "C12N15/8509",
@@ -29110,19 +29171,14 @@
       "cpc_codes": [
         "A61K35/15",
         "A61K35/17",
-        "A61K48/005",
-        "A61K48/0075",
         "A61P35/00",
         "C07K16/2866",
         "C12N9/22",
         "C12N9/226",
-        "C12N9/506",
-        "C12N15/111",
         "C12N15/113",
         "A61K38/00",
         "C07K2317/622",
         "C07K2319/00",
-        "C07K2319/10",
         "C07K2319/21",
         "C07K2319/43",
         "C12N2310/20"
@@ -29238,7 +29294,6 @@
         "A61P31/18",
         "C07K14/7158",
         "C12N9/22",
-        "C12N9/222",
         "C12N9/78",
         "C12N15/102",
         "C12N15/1138",
@@ -29530,20 +29585,18 @@
         "PATEL, Milankumar"
       ],
       "cpc_codes": [
+        "A61K9/0019",
         "A61K9/1271",
         "A61K9/5123",
         "A61K47/544",
-        "A61K47/545",
-        "A61K47/62",
-        "A61K47/6929",
         "A61K47/6935",
         "A61P31/18",
+        "B82Y5/00",
         "C12N9/22",
         "C12N9/222",
         "C12N15/113",
         "C12N15/1132",
-        "C12N15/88",
-        "B82Y5/00"
+        "C12N15/88"
       ],
       "abstract": "Disclosed herein are lipid nanoparticles comprising plurality of lipids, a targeting moiety for an HIV-1 chemokine receptor, and a CRISPR nucleic acid complementary to an HIV-1 gene, pharmaceutical compositions and methods of use thereof.",
       "citation_count": null
@@ -30303,7 +30356,6 @@
         "C12N5/0686",
         "C12N9/22",
         "C12N9/222",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/63",
         "C12N15/85",
@@ -30434,7 +30486,6 @@
       "cpc_codes": [
         "A01K67/0275",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/113",
         "C12N15/8509",
@@ -30661,7 +30712,6 @@
       ],
       "cpc_codes": [
         "C12N9/22",
-        "C12N9/222",
         "C12N15/102",
         "C12N15/1024",
         "C12N15/1082",
@@ -30777,7 +30827,6 @@
         "A01K67/0275",
         "A61K48/005",
         "C12N9/22",
-        "C12N9/222",
         "C12N15/111",
         "C12N15/113",
         "C12N15/115",
@@ -31051,12 +31100,9 @@
         "BOSCO, Nazario"
       ],
       "cpc_codes": [
-        "C07K14/46",
         "C07K14/47",
         "C12N9/22",
-        "C12N9/226",
         "C12N15/11",
-        "C12N15/907",
         "C07K2319/00",
         "C12N5/0693",
         "C12N2310/20",
@@ -31171,7 +31217,6 @@
         "C12N5/0686",
         "C12N9/22",
         "C12N9/222",
-        "C12N9/226",
         "C12N15/113",
         "C12N15/63",
         "C12N15/85",
@@ -31282,100 +31327,6 @@
         "C12Q2600/156"
       ],
       "abstract": "The disclosure provides methods and compositions that employ gene editing systems to enable cells to express guide RNAs. Gene editing systems specifically target fusions in tumor DNA to introduce a coding sequence that is expressed by tumor cells as a guide RNA that targets known repetitive elements in the human genome in tumor cells. The CRISPR-like systems are expressed in the tumor cells and cleave the tumor DNA at the known repetitive elements thereby inducing tumor cell death.",
-      "citation_count": null
-    },
-    {
-      "patent_id": "US2024084275A1",
-      "title": "COMPOSITIONS AND METHODS OF USING PROGRAMMABLE NUCLEASES FOR INDUCING CELL DEATH",
-      "filing_date": "2023-06-16",
-      "publication_date": "2024-03-14",
-      "assignees": [
-        "MAMMOTH BIOSCIENCES"
-      ],
-      "inventors": [
-        "HARRINGTON, Lucas Benjamin,",
-        "LIU, Pei-Qi,",
-        "JAYARAMAN RUKMINI, Subhadra"
-      ],
-      "cpc_codes": [
-        "A61P35/00",
-        "C12N9/22",
-        "C12N15/102",
-        "C12N15/113",
-        "C12N2310/20",
-        "C12N2310/315",
-        "C12N2310/344",
-        "C12N2320/30"
-      ],
-      "abstract": "Disclosed herein, in certain embodiments, are methods of inducing cell cycle arrest, apoptosis, cell death, or a combination thereof, in a cell or population of cells. Also disclosed herein are methods of treating a disease or condition in an individual in need thereof comprising inducing cell cycle arrest, apoptosis, cell death, or a combination thereof in a population of cells in the individual. The cell or population of cells may comprise a nucleic acid sequence associated with a disease or condition, including an autoimmune disease, cancer, or an infectious disease. The methods described herein generally comprise contacting cells with a CRISPR-associated protein and a guide nucleic acid.",
-      "citation_count": null
-    },
-    {
-      "patent_id": "US2024084293A1",
-      "title": "CRISPR/CAS SCREENING PLATFORM TO IDENTIFY GENETIC MODIFIERS OF TAU SEEDING OR AGGREGATION",
-      "filing_date": "2023-11-06",
-      "publication_date": "2024-03-14",
-      "assignees": [
-        "REGENERON PHARMACEUTICALS"
-      ],
-      "inventors": [
-        "Prissette, Marine,",
-        "Koss, Matthew,",
-        "Fury, Wen,",
-        "Zambrowicz, Brian"
-      ],
-      "cpc_codes": [
-        "A61K48/00",
-        "C12N5/0018",
-        "C12N5/0686",
-        "C12N9/22",
-        "C12N15/1082",
-        "C12N15/1086",
-        "C12N15/1089",
-        "C12N15/11",
-        "C12N15/113",
-        "C12N15/87",
-        "C12Q1/6869",
-        "G01N21/64",
-        "G01N21/6428",
-        "G01N33/50",
-        "G01N33/5008",
-        "G01N33/6896",
-        "G16B25/00",
-        "C12N2310/20",
-        "C12N2320/12",
-        "C12N2502/99",
-        "C12N2510/00",
-        "C12N2800/80",
-        "G01N2021/6441",
-        "G01N2800/7047"
-      ],
-      "abstract": "Cas-protein-ready tau biosensor cells, CRISPR/Cas synergistic activation mediator (SAM)-ready tau biosensor cells, and methods of making and using such cells to screen for genetic modifiers of tau seeding or aggregation are provided. Reagents and methods for sensitizing such cells to tau seeding activity or tau aggregation or for causing tau aggregation are also provided.",
-      "citation_count": null
-    },
-    {
-      "patent_id": "US2024085406A1",
-      "title": "MULTI-CHAMBER DEVICE FOR DETECTING PATHOGENS/MOLECULES AND METHODS OF USING SAME",
-      "filing_date": "2023-09-11",
-      "publication_date": "2024-03-14",
-      "assignees": [
-        "BIOLOGICAL MIMETICS"
-      ],
-      "inventors": [
-        "DOLLERY, Stephen J,",
-        "DU, Ke,",
-        "BAO, Mengdi,",
-        "ZHANG, Shuhuan,",
-        "LIU, Rui,",
-        "WIGGINS, Taralyn J,",
-        "TOBIN, Gregory J"
-      ],
-      "cpc_codes": [
-        "C12N9/22",
-        "G01N33/523",
-        "C12N2310/20"
-      ],
-      "abstract": "A method of positively detecting a target pathogen/molecule within a fluid sample and related test devices are described. The device includes a plurality of chambers in adjacent, spaced-apart relationship, and a plurality of isolation valves selectively actuatable to control fluid flow into and out of one or more of the plurality of chambers. The method includes providing the fluid sample into a first chamber of the device; opening a first one of the isolation valves to allow the fluid sample to flow from the first chamber into a second chamber, the second chamber containing an amplification reagent; opening a second one of the isolation valves to allow the fluid sample to flow from the second chamber into a third chamber, the third chamber containing a CRISPR/Cas reagent; illuminating the fluid sample in third chamber with light; and determining whether the fluid sample in the third chamber fluoresces in response to the light.",
       "citation_count": null
     }
   ],

@@ -89,6 +89,24 @@ export interface WhitespaceLink {
   weight: number;
 }
 
+export interface FilterParams {
+  clusters?: number[];
+  assignees?: string[];
+  cpcGroups?: string[];
+  countries?: string[];
+}
+
+function buildFilterQuery(filters?: FilterParams): string {
+  if (!filters) return "";
+  const params = new URLSearchParams();
+  if (filters.clusters?.length) params.set("clusters", filters.clusters.join(","));
+  if (filters.assignees?.length) params.set("assignees", filters.assignees.join(","));
+  if (filters.cpcGroups?.length) params.set("cpc_groups", filters.cpcGroups.join(","));
+  if (filters.countries?.length) params.set("countries", filters.countries.join(","));
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+}
+
 function epoHeaders(): Record<string, string> {
   const key = sessionStorage.getItem("epo_key");
   const secret = sessionStorage.getItem("epo_secret");
@@ -106,18 +124,28 @@ export const api = {
       body: JSON.stringify(req),
     }),
   scatter: () => fetchJSON<ScatterData>("/scatter"),
-  timeline: () =>
+  timeline: (filters?: FilterParams) =>
     fetchJSON<{
       by_cpc: Record<string, Record<string, number>>;
       by_cluster: Record<string, Record<string, number>>;
-    }>("/timeline"),
+    }>(`/timeline${buildFilterQuery(filters)}`),
   assignees: () => fetchJSON<{ assignees: AssigneeSummary[] }>("/assignees"),
   assigneeDetail: (name: string) =>
     fetchJSON<any>(`/assignees/${encodeURIComponent(name)}`),
-  whitespace: (level?: string) =>
-    fetchJSON<{ nodes: WhitespaceNode[]; links: WhitespaceLink[] }>(
-      `/whitespace${level ? `?level=${level}` : ""}`
-    ),
+  whitespace: (level?: string, filters?: FilterParams) => {
+    const params = new URLSearchParams();
+    if (level) params.set("level", level);
+    if (filters) {
+      const fp = buildFilterQuery(filters);
+      // merge filter params
+      const filterParams = new URLSearchParams(fp.slice(1));
+      filterParams.forEach((v, k) => params.set(k, v));
+    }
+    const qs = params.toString();
+    return fetchJSON<{ nodes: WhitespaceNode[]; links: WhitespaceLink[] }>(
+      `/whitespace${qs ? `?${qs}` : ""}`
+    );
+  },
   clusters: () =>
     fetchJSON<{ clusters: ClusterSummary[]; noise_count: number }>("/clusters"),
   crossdomain: () => fetchJSON<{ mismatches: any[] }>("/clusters/crossdomain"),

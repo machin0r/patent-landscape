@@ -1,16 +1,27 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from server.state import state
+from server.routes._filters import apply_filters
 from src.clustering.whitespace import compute_density, classify_density
 
 router = APIRouter()
 
 
 @router.get("/whitespace")
-async def get_whitespace(level: str = "group"):
+async def get_whitespace(
+    level: str = "group",
+    clusters: str | None = Query(None),
+    assignees: str | None = Query(None),
+    cpc_groups: str | None = Query(None),
+    countries: str | None = Query(None),
+):
     if not state.is_loaded:
         raise HTTPException(404, "No data loaded.")
 
-    density = compute_density(state.search_result.patents, level=level)
+    patents = state.search_result.patents
+    indices = apply_filters(patents, state.semantic_result, clusters, assignees, cpc_groups, countries)
+    filtered_patents = [patents[i] for i in indices]
+
+    density = compute_density(filtered_patents, level=level)
     classification = classify_density(density)
 
     nodes = []

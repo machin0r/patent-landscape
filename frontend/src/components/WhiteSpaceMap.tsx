@@ -130,8 +130,18 @@ function DensityCell({
 
 export function WhiteSpaceMap() {
   const hasData = usePatentStore((s) => s.hasData);
+  const selectedClusters = usePatentStore((s) => s.selectedClusters);
+  const selectedAssignees = usePatentStore((s) => s.selectedAssignees);
   const selectedCpcGroups = usePatentStore((s) => s.selectedCpcGroups);
   const setSelectedCpcGroups = usePatentStore((s) => s.setSelectedCpcGroups);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
+
+  const filters = useMemo(() => ({
+    clusters: selectedClusters,
+    assignees: selectedAssignees,
+    cpcGroups: selectedCpcGroups,
+    countries: selectedCountries,
+  }), [selectedClusters, selectedAssignees, selectedCpcGroups, selectedCountries]);
 
   const [tooltip, setTooltip] = useState<{
     x: number;
@@ -140,8 +150,8 @@ export function WhiteSpaceMap() {
   } | null>(null);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["whitespace", "subclass"],
-    queryFn: () => api.whitespace("subclass"),
+    queryKey: ["whitespace", "subclass", filters],
+    queryFn: () => api.whitespace("subclass", filters),
     enabled: hasData,
     retry: false,
     staleTime: Infinity,

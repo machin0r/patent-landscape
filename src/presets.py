@@ -1,4 +1,5 @@
 from src.api.models import SearchQuery, SearchResult
+from src.semantic.pipeline import SemanticResult
 import json
 from pathlib import Path
 
@@ -15,7 +16,10 @@ PRESETS: dict[str, SearchQuery] = {
 _DATA_DIR = Path(__file__).parent.parent / "presets_data"
 
 
-def load_preset_result(name: str) -> SearchResult:
+def load_preset_result(name: str) -> tuple[SearchResult, SemanticResult | None]:
+    """Load preset patents and pre-computed semantic data if available."""
     slug = name.lower().replace(" ", "_")
     data = json.loads((_DATA_DIR / f"{slug}.json").read_text(encoding="utf-8"))
-    return SearchResult.model_validate(data)
+    result = SearchResult.model_validate(data)
+    semantic = SemanticResult.from_dict(data["semantic"]) if "semantic" in data else None
+    return result, semantic

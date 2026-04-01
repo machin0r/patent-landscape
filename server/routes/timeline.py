@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from server.state import state
+from server.routes._filters import apply_filters
 from src.clustering.cpc import truncate_to_group
 from collections import defaultdict
 
@@ -7,13 +8,22 @@ router = APIRouter()
 
 
 @router.get("/timeline")
-async def get_timeline_data():
+async def get_timeline_data(
+    clusters: str | None = Query(None),
+    assignees: str | None = Query(None),
+    cpc_groups: str | None = Query(None),
+    countries: str | None = Query(None),
+):
     if not state.is_loaded:
         raise HTTPException(404, "No data loaded.")
 
+    patents = state.search_result.patents
+    indices = apply_filters(patents, state.semantic_result, clusters, assignees, cpc_groups, countries)
+
     # Aggregate: year → cpc_group → count (primary CPC code only)
     data: dict = defaultdict(lambda: defaultdict(int))
-    for p in state.search_result.patents:
+    for i in indices:
+        p = patents[i]
         if not p.filing_date or not p.cpc_codes:
             continue
         year = p.filing_date.year
@@ -23,7 +33,8 @@ async def get_timeline_data():
     # Also aggregate by semantic cluster
     cluster_data: dict = defaultdict(lambda: defaultdict(int))
     if state.semantic_result:
-        for i, p in enumerate(state.search_result.patents):
+        for i in indices:
+            p = patents[i]
             if not p.filing_date:
                 continue
             year = p.filing_date.year

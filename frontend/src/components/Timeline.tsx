@@ -61,13 +61,24 @@ export function Timeline() {
   const setTimelineMode = usePatentStore((s) => s.setTimelineMode);
   const yearRange = usePatentStore((s) => s.yearRange);
   const setYearRange = usePatentStore((s) => s.setYearRange);
+  const selectedClusters = usePatentStore((s) => s.selectedClusters);
+  const selectedAssignees = usePatentStore((s) => s.selectedAssignees);
+  const selectedCpcGroups = usePatentStore((s) => s.selectedCpcGroups);
+  const selectedCountries = usePatentStore((s) => s.selectedCountries);
 
   // Track whether the relayout came from us to avoid feedback loops
   const suppressRelayout = useRef(false);
 
+  const filters = useMemo(() => ({
+    clusters: selectedClusters,
+    assignees: selectedAssignees,
+    cpcGroups: selectedCpcGroups,
+    countries: selectedCountries,
+  }), [selectedClusters, selectedAssignees, selectedCpcGroups, selectedCountries]);
+
   const { data: timelineData, isLoading } = useQuery({
-    queryKey: ["timeline"],
-    queryFn: api.timeline,
+    queryKey: ["timeline", filters],
+    queryFn: () => api.timeline(filters),
     enabled: hasData,
     retry: false,
     staleTime: Infinity,

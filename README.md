@@ -3,7 +3,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-64ffda)](https://patentscape.machinor.systems/)
 ![Python](https://img.shields.io/badge/python-3.11+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
-![React](https://img.shields.io/badge/React-18-61DAFB)
+![React](https://img.shields.io/badge/React-19-61DAFB)
 ![D3](https://img.shields.io/badge/D3-v7-f9a03c)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
 
@@ -43,6 +43,25 @@ uvicorn server.main:app --reload --port 8000
 # Terminal 2 — frontend
 cd frontend && npm run dev
 ```
+
+
+### Docker
+
+```bash
+docker compose up
+# then open http://localhost:8080
+```
+
+### Updating pre-computed landscapes
+
+```bash
+python scripts/fetch_presets.py
+git add presets_data/
+git commit -m "Refresh preset landscape data"
+git push
+```
+
+---
 
 ## Architecture
 
@@ -111,50 +130,14 @@ cd frontend && npm run dev
 
 ---
 
-## Legacy: Streamlit app
-
-The original Streamlit dashboard (`app.py`) is kept for reference and uses the same `src/` pipeline.
-
-### Pre-computed landscapes (no credentials needed)
+## Pre-computed landscapes (no credentials needed)
 
 Seven preset datasets ship with the repo and load instantly:
 
 - Additive Manufacturing (B33Y + B29C64)
 - Lithium-Ion Batteries (H01M10/0525)
-- Green Hydrogen (C25B1/04)
+- Green Hydrogen (C25B)
 - CRISPR Gene Editing (C12N9/22)
 - Quantum Computing (G06N10)
 - Autonomous Vehicles (B60W60)
 - Large Language Models (G06N3/04)
-
-### Docker (Streamlit only)
-
-```bash
-docker compose up
-# then open http://localhost:8501
-```
-
-### Updating pre-computed landscapes
-
-```bash
-python scripts/fetch_presets.py
-git add presets_data/
-git commit -m "Refresh preset landscape data"
-git push
-```
-
----
-
-## Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, TypeScript, Vite |
-| Charts | Plotly.js, D3 v7 |
-| State | Zustand, TanStack Query |
-| Animation | framer-motion |
-| Backend | FastAPI, uvicorn |
-| Semantic pipeline | sentence-transformers, umap-learn, hdbscan |
-| Data source | EPO OPS API |
-| Caching | diskcache (7-day TTL) |
-| Data models | Pydantic v2 |

@@ -34,6 +34,27 @@ class SemanticResult:
     def n_noise(self) -> int:
         return self.stats["n_noise"]
 
+    def to_dict(self) -> dict:
+        """Serialize to JSON-compatible dict."""
+        return {
+            "embeddings": self.embeddings.tolist(),
+            "embeddings_2d": self.embeddings_2d.tolist(),
+            "labels": self.labels.tolist(),
+            "cluster_labels": {str(k): v for k, v in self.cluster_labels.items()},
+            "stats": self.stats,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "SemanticResult":
+        """Reconstruct from JSON-compatible dict."""
+        return cls(
+            embeddings=np.array(data["embeddings"], dtype=np.float32),
+            embeddings_2d=np.array(data["embeddings_2d"], dtype=np.float32),
+            labels=np.array(data["labels"], dtype=np.int64),
+            cluster_labels={int(k): v for k, v in data["cluster_labels"].items()},
+            stats=data["stats"],
+        )
+
 
 def run_semantic_pipeline(
     patents: list[PatentRecord],

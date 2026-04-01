@@ -57,5 +57,5 @@ jobs:
             --platform managed \
             --allow-unauthenticated \
             --memory 2Gi \
-            --cpu 1 \
+            --cpu 2 \
             --port 8080

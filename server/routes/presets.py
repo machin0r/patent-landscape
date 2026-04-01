@@ -18,14 +18,16 @@ def load_preset(name: str):
     if name not in PRESETS:
         raise HTTPException(status_code=404, detail=f"Preset '{name}' not found")
 
-    result = load_preset_result(name)
+    result, semantic = load_preset_result(name)
     state.clear()
     state.search_result = result
     state.dataframe = patents_to_dataframe(result.patents)
     state.assignee_summary = assignee_summary(result.patents)
     state.cooccurrence_matrix = build_cooccurrence_matrix(result.patents)
 
-    if len(result.patents) >= 10:
+    if semantic is not None:
+        state.semantic_result = semantic
+    elif len(result.patents) >= 10:
         from src.semantic.pipeline import run_semantic_pipeline
         state.semantic_result = run_semantic_pipeline(result.patents)
     else:
